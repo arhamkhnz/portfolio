@@ -23,7 +23,10 @@ export async function createIconImage(size: number) {
 }
 
 export async function createSocialImage() {
-  const smile = await getSmileIcon(false);
+  const [smile, geistRegular] = await Promise.all([
+    getSmileIcon(false),
+    readFile(path.join(process.cwd(), "public/fonts/Geist-Regular.ttf")),
+  ]);
 
   return new ImageResponse(
     <div
@@ -36,6 +39,7 @@ export async function createSocialImage() {
         padding: 76,
         background: site.themeColor,
         color: "#000000",
+        fontFamily: "Geist",
       }}
     >
       <div
@@ -43,7 +47,7 @@ export async function createSocialImage() {
           display: "flex",
           flexDirection: "column",
           fontSize: 112,
-          fontWeight: 700,
+          fontWeight: 400,
           letterSpacing: -6,
           lineHeight: 1.05,
         }}
@@ -55,6 +59,10 @@ export async function createSocialImage() {
         </div>
       </div>
     </div>,
-    { width: 1200, height: 630 },
+    {
+      width: 1200,
+      height: 630,
+      fonts: [{ name: "Geist", data: geistRegular, weight: 400, style: "normal" }],
+    },
   );
 }
