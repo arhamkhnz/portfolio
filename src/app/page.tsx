@@ -1,19 +1,17 @@
+import BitsAndPiecesSection from "./_components/bits-and-pieces-section";
+import IntroductionSection from "./_components/introduction-section";
+import ProjectsSection from "./_components/projects-section";
+
 export default function Home() {
   return (
-    <main className="flex min-h-dvh flex-col items-center justify-center gap-3 px-6 text-center font-sans">
-      <h1 className="text-3xl font-medium leading-tight tracking-[-0.035em] sm:text-4xl">Work in progress</h1>
-      <p className="max-w-sm text-sm font-normal leading-7 text-zinc-500 sm:text-base">
-        In the meantime, check out my{" "}
-        <a
-          href="https://github.com/arhamkhnz"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="font-medium text-zinc-700 underline decoration-zinc-400 underline-offset-4 transition-colors hover:text-foreground hover:decoration-current focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
-        >
-          GitHub
-        </a>
-        .
-      </p>
-    </main>
+    <div className="@container px-5 sm:px-8">
+      <div className="mx-auto max-w-140 pb-16 selection:bg-neutral-200" id="top">
+        <main className="flex flex-col gap-12 pt-12 text-left sm:pt-20">
+          <IntroductionSection />
+          <ProjectsSection />
+          <BitsAndPiecesSection />
+        </main>
+      </div>
+    </div>
   );
 }
