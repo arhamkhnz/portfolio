@@ -2,33 +2,31 @@
   "name": "portfolio",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "biome check",
-    "format": "biome format --write"
+    "lint": "oxlint --config oxlint.config.ts",
+    "format": "oxfmt",
+    "lint:fix": "oxlint --config oxlint.config.ts --fix",
+    "format:check": "oxfmt --check",
+    "fix": "npm run lint:fix && npm run format"
   },
   "dependencies": {
-    "@phosphor-icons/react": "^2.1.10",
-    "@thesvg/icons": "^3.3.8",
-    "cn": "^0.3.0",
-    "matter-js": "^0.20.0",
-    "motion": "^13.4.0",
-    "next": "16.3.5",
-    "react": "^19.3.0",
-    "react-dom": "^19.3.0",
-    "smooth-scrollbar": "^8.8.4"
+    "next": "16.4.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.5.14",
-    "@tailwindcss/postcss": "^4",
-    "@types/matter-js": "^0.20.2",
+    "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "babel-plugin-react-compiler": "1.0.0",
-    "tailwindcss": "^4",
-    "typescript": "^5"
+    "tailwindcss": "4.3.3",
+    "typescript": "^5",
+    "oxfmt": "^0.80.0",
+    "oxlint": "^1.95.0"
   }
 }
