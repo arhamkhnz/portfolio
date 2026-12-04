@@ -1,6 +1,6 @@
-import BitsAndPiecesSection from "./_components/bits-and-pieces-section";
+// import BitsAndPiecesSection from "./_components/bits-and-pieces-section";
 import IntroductionSection from "./_components/introduction-section";
-import ProjectsSection from "./_components/projects-section";
+// import ProjectsSection from "./_components/projects-section";
 
 export default function Home() {
   return (
@@ -8,8 +8,8 @@ export default function Home() {
       <div className="mx-auto max-w-140 pb-16 selection:bg-neutral-200" id="top">
         <main className="flex flex-col gap-12 pt-12 text-left sm:pt-20">
           <IntroductionSection />
-          <ProjectsSection />
-          <BitsAndPiecesSection />
+          {/* <ProjectsSection /> */}
+          {/* <BitsAndPiecesSection /> */}
         </main>
       </div>
     </div>

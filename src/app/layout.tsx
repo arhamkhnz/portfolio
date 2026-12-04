@@ -16,9 +16,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased [scrollbar-gutter:stable]`}
+      className={`${geistSans.variable} ${geistMono.variable} h-full overscroll-y-none antialiased scrollbar-gutter-stable`}
     >
-      <body className="flex min-h-full flex-col bg-background font-sans text-base text-foreground">{children}</body>
+      <body className="min-h-full bg-background font-sans text-base text-foreground">{children}</body>
     </html>
   );
 }

@@ -24,6 +24,10 @@ export default function IntroductionSection() {
           <a href="https://cal.com/arhamkhnz/intro-call">schedule a call</a>. Just a heads up, I&apos;m not very good at
           corporate buzzword bingo.
         </p>
+        <p>
+          Projects, experiments and other things coming soon. Until then, there&apos;s{" "}
+          <a href="https://github.com/arhamkhnz?utm_source=chatgpt.com">GitHub</a>.
+        </p>
       </div>
     </section>
   );
