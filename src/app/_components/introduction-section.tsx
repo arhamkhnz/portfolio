@@ -1,3 +1,5 @@
+import { socialLinks } from "@/config/social-links";
+
 export default function IntroductionSection() {
   return (
     <section id="portfolio-intro">
@@ -18,15 +20,14 @@ export default function IntroductionSection() {
           by our family business.
         </p>
         <p>
-          Find me on <a href="https://x.com/arhamkhnz">X</a>, reach out via{" "}
-          <a href="mailto:md.arhamkhan09@gmail.com">email</a> or just search for <strong>arhamkhnz</strong>. I use
-          pretty much the same username everywhere. You can also{" "}
-          <a href="https://cal.com/arhamkhnz/intro-call">schedule a call</a>. Just a heads up, I&apos;m not very good at
-          corporate buzzword bingo.
+          Find me on <a href={socialLinks.x}>X</a>, reach out via <a href={socialLinks.email}>email</a> or just search
+          for <strong>arhamkhnz</strong>. I use pretty much the same username everywhere. You can also{" "}
+          <a href={socialLinks.cal}>schedule a call</a>. Just a heads up, I&apos;m not very good at corporate buzzword
+          bingo.
         </p>
         <p>
           Projects, experiments and other things coming soon. Until then, there&apos;s{" "}
-          <a href="https://github.com/arhamkhnz?utm_source=chatgpt.com">GitHub</a>.
+          <a href={socialLinks.github}>GitHub</a>.
         </p>
       </div>
     </section>
