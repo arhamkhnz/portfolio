@@ -11,9 +11,10 @@ async function getAvatar() {
 }
 
 export async function createIconImage(size: number) {
-  const avatar = await getAvatar();
+  const icon = await readFile(path.join(process.cwd(), "public/images/smile.svg"));
+  const src = `data:image/svg+xml;base64,${icon.toString("base64")}`;
 
-  return new ImageResponse(<img src={avatar} alt="" width={size} height={size} style={{ objectFit: "cover" }} />, {
+  return new ImageResponse(<img src={src} alt="" width={size} height={size} />, {
     width: size,
     height: size,
   });
