@@ -6,7 +6,7 @@ import { ImageResponse } from "next/og";
 import { site } from "@/config/metadata";
 
 async function getSmileIcon(withBackground = true) {
-  const icon = await readFile(path.join(process.cwd(), "public/images/smile.svg"), "utf8");
+  const icon = await readFile(path.join(process.cwd(), "public/images/smile-icon.svg"), "utf8");
   const svg = withBackground
     ? icon
     : icon.replace(/<rect\b[^>]*\/>/, "").replace('stroke="#fff9e9"', 'stroke="#4355ee"');

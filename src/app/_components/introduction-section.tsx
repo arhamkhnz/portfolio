@@ -1,20 +1,16 @@
 import { socialLinks } from "@/config/social-links";
 
+import ProfileAvatar from "./profile-avatar";
+
 export default function IntroductionSection() {
   return (
-    <section id="portfolio-intro">
-      <img
-        src="/images/avatar.png"
-        alt="Arham Khan"
-        width={56}
-        height={56}
-        className="mb-6 size-14 rounded-lg object-cover"
-      />
+    <section id="portfolio-intro" className="flex flex-col gap-6">
+      <ProfileAvatar />
       <h1 id="intro-heading" className="text-base leading-relaxed font-normal text-foreground">
         Hey, I&apos;m Arham. A software engineer trying to make software simpler. And yeah, learning a bit of design
         too.
       </h1>
-      <div className="mt-6 space-y-5 text-base leading-relaxed font-normal text-foreground [&_a]:underline [&_a]:decoration-1 [&_a]:decoration-neutral-300 [&_a]:underline-offset-4 [&_a:hover]:decoration-current [&_strong]:font-medium">
+      <div className="flex flex-col gap-5 text-base leading-relaxed font-normal text-foreground [&_a]:underline [&_a]:decoration-1 [&_a]:decoration-neutral-300 [&_a]:underline-offset-4 [&_a:hover]:decoration-current [&_strong]:font-medium">
         <p>I&apos;m from India, a bit of a nomad, currently back in my hometown, Bhopal.</p>
         <p>
           I started building websites in my teens and gradually became more interested in the software behind businesses
