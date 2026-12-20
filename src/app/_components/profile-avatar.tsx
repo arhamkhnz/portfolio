@@ -14,7 +14,7 @@ export default function ProfileAvatar() {
       className="block size-14 cursor-pointer overflow-hidden rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4"
     >
       <img
-        src={showSmile ? "/images/smile-avatar.svg" : "/images/avatar-childhood.png"}
+        src={showSmile ? "/images/smile-avatar.svg" : "/images/avatar-childhood.webp"}
         alt=""
         width={56}
         height={56}

@@ -53,7 +53,7 @@ export const siteStructuredData = {
       name: site.name,
       alternateName: ["Mohammed Arham Khan", "arhamkhnz"],
       url: site.url,
-      image: new URL("/images/avatar-childhood.png", site.url).href,
+      image: new URL("/images/avatar-childhood.webp", site.url).href,
       description: site.description,
       jobTitle: "Software Engineer",
       sameAs: [socialLinks.x, socialLinks.github].map((link) => {
