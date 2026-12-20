@@ -59,7 +59,7 @@ export function Installation({ name, dependencies, file }: InstallationProps) {
   }
 
   return (
-    <Tabs.Root defaultValue="cli" className="flex flex-col gap-3">
+    <Tabs.Root defaultValue="cli" className="flex flex-col gap-3 border-t border-neutral-200 pt-6">
       <div className="flex items-center justify-between gap-2">
         <h2 className="font-[450]">Installation</h2>
         <Tabs.List
@@ -75,7 +75,7 @@ export function Installation({ name, dependencies, file }: InstallationProps) {
         </Tabs.List>
       </div>
       <Tabs.Panel value="cli">{commandBlock(command)}</Tabs.Panel>
-      <Tabs.Panel value="manual" className="flex flex-col gap-3 text-sm">
+      <Tabs.Panel value="manual" className="flex min-w-0 flex-col gap-3 text-sm">
         <p className="text-pretty text-neutral-600">Install the dependencies in a React project with Tailwind CSS.</p>
         {commandBlock(install)}
         <p className="text-neutral-600">Copy the component into your project.</p>

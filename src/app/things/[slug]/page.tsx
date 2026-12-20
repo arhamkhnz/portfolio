@@ -1,48 +1,45 @@
 import { ArrowLeft } from "@keyline-icons/react/icons/arrow-left";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
 
-import { PiecePreview, pieces } from "@/app/_components/demos/pieces";
+import { componentDemos } from "@/app/_components/demos/component-demos";
 import { site } from "@/config/metadata";
+import { getComponentDocs, getComponentFiles } from "@/lib/component-docs";
 
-import { PlayfulTodolistDocs } from "../_components/playful-todolist-docs";
-import { RadialIntroDocs } from "../_components/radial-intro-docs";
-import { RadialMenuDocs } from "../_components/radial-menu-docs";
+import { createMdxComponents } from "../_components/create-mdx-components";
 
 export function generateStaticParams() {
-  return pieces.map(({ slug }) => ({ slug }));
-}
-
-async function getPiece(params: Promise<{ slug: string }>) {
-  const { slug } = await params;
-  return pieces.find((piece) => piece.slug === slug) ?? notFound();
+  return componentDemos.map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/things/[slug]">): Promise<Metadata> {
-  const piece = await getPiece(params);
-  const title = `${piece.title} | ${site.name}`;
-  const url = `/things/${piece.slug}`;
+  const { slug } = await params;
+  const { title: name, description } = await getComponentDocs(slug);
+  const title = `${name} | ${site.name}`;
+  const url = `/things/${slug}`;
 
   return {
     title,
-    description: piece.description,
+    description,
     alternates: { canonical: url },
-    openGraph: { title, description: piece.description, url },
-    twitter: { title, description: piece.description },
+    openGraph: { title, description, url },
+    twitter: { title, description },
   };
 }
 
-export default async function ThingPage({ params }: PageProps<"/things/[slug]">) {
-  const piece = await getPiece(params);
+export default async function ComponentDocsPage({ params }: PageProps<"/things/[slug]">) {
+  const { slug } = await params;
+  const { demo, title, description, Content } = await getComponentDocs(slug);
+  const files = await getComponentFiles(demo);
+  const components = createMdxComponents(demo, files);
 
   return (
     <main className="mx-auto box-content flex max-w-142.5 flex-col gap-5 px-6 pt-10 pb-16 text-[15px] leading-6 text-neutral-800 sm:px-8 sm:pt-16">
       <header>
         <div className="flex items-center justify-between gap-4">
-          <h1 className="text-lg font-[450]">{piece.title}</h1>
+          <h1 className="text-lg font-[450]">{title}</h1>
           <Link
-            href={`/#preview-${piece.slug}`}
+            href={`/#preview-${slug}`}
             scroll={false}
             aria-label="Back to previews"
             className="relative -mr-2.5 flex h-7 shrink-0 items-center gap-1 rounded-md px-2.5 text-sm text-neutral-500 hover:text-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 pointer-coarse:after:absolute pointer-coarse:after:-inset-2"
@@ -51,15 +48,11 @@ export default async function ThingPage({ params }: PageProps<"/things/[slug]">)
             Back
           </Link>
         </div>
-        <p className="text-pretty text-neutral-600">{piece.description}</p>
+        <p className="text-pretty text-neutral-600">{description}</p>
       </header>
-      <div className="flex flex-col gap-4">
-        <PiecePreview piece={piece} isDetail />
-        {piece.details}
+      <div className="flex min-w-0 flex-col gap-8">
+        <Content components={components} />
       </div>
-      {piece.slug === "radial-menu" && <RadialMenuDocs />}
-      {piece.slug === "playful-todolist" && <PlayfulTodolistDocs />}
-      {piece.slug === "radial-intro" && <RadialIntroDocs />}
     </main>
   );
 }

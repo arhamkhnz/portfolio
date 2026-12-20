@@ -1,0 +1,41 @@
+---
+title: Radial Menu
+description: A circular menu with six actions. Right-click or long-press to open it.
+---
+
+<ComponentPreview />
+
+<Installation />
+
+<Usage>
+
+Pass your actions to `menuItems`. When someone picks one, `onSelect` receives that item.
+
+</Usage>
+
+<Section>
+
+## Props
+
+Each menu item needs a unique numeric ID, a label and a Lucide icon. All sizes are in pixels.
+
+| Prop           | Type                     | Default         |
+| -------------- | ------------------------ | --------------- |
+| menuItems      | MenuItem[]               | Required        |
+| children       | ReactNode                | Default trigger |
+| onSelect       | (item: MenuItem) => void | —               |
+| size           | number                   | 240             |
+| iconSize       | number                   | 18              |
+| bandWidth      | number                   | 50              |
+| innerGap       | number                   | 8               |
+| outerGap       | number                   | 8               |
+| outerRingWidth | number                   | 12              |
+
+</Section>
+
+<Credits>
+
+Inspired by [Jay’s concept](https://x.com/rankjay1/status/1987858513759199626).
+Also available on [Animate UI](https://animate-ui.com/docs/components/community/radial-menu).
+
+</Credits>

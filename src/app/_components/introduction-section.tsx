@@ -8,7 +8,10 @@ export default function IntroductionSection() {
     <section id="portfolio-intro" className="flex flex-col gap-4 text-[15px] leading-6 text-pretty text-neutral-800">
       <ProfileAvatar />
       <div className="mt-1">
-        <h1 id="intro-heading" className="mb-1.5 text-base leading-[1.3] font-[450] tracking-[-0.015em] text-neutral-900">
+        <h1
+          id="intro-heading"
+          className="mb-1.5 text-base leading-[1.3] font-[450] tracking-[-0.015em] text-neutral-900"
+        >
           Hey, I&apos;m Arham.
         </h1>
         <p>A software engineer trying to make software simpler. And yeah, learning a bit of design too.</p>

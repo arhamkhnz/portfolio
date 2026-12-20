@@ -1,3 +1,5 @@
+import { RadialIntro } from "@/components/ui/radial-intro";
+
 export const radialIntroItems = [
   { id: 1, name: "Smile", src: "https://arhamkhnz.com/images/smile-avatar.svg" },
   { id: 2, name: "Sun", src: "https://arhamkhnz.com/sun.svg" },
@@ -9,3 +11,7 @@ export const radialIntroItems = [
   { id: 8, name: "Sparkle", src: "https://arhamkhnz.com/sparkle.svg" },
   { id: 9, name: "Coffee", src: "https://arhamkhnz.com/coffee.svg" },
 ];
+
+export function Example() {
+  return <RadialIntro orbitItems={radialIntroItems} />;
+}

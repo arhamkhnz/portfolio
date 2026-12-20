@@ -1,17 +1,18 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState } from "react";
+import { type ReactNode, useLayoutEffect, useRef, useState } from "react";
 
 import { ArrowLeft } from "@keyline-icons/react/icons/arrow-left";
 import { ChevronRight } from "@keyline-icons/react/icons/chevron-right";
 import Link from "next/link";
 
-import { PiecePreview, pieces } from "./demos/pieces";
 import SectionHeader from "./section-header";
+
+type CarouselItem = { slug: string; title: string; preview: ReactNode };
 
 let lastPreview: { hash: string; top: number } | undefined;
 
-export default function BitsAndPiecesSection() {
+export default function ComponentCarousel({ items }: { items: CarouselItem[] }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const positions = useRef<number[]>([]);
   const [canScroll, setCanScroll] = useState(false);
@@ -55,7 +56,7 @@ export default function BitsAndPiecesSection() {
         if (window.location.hash === `#${slides[settledIndex].id}`) {
           window.history.replaceState(null, "", window.location.pathname + window.location.search);
         }
-        setAnnouncement(`${pieces[index].title}, ${index + 1} of ${pieces.length}`);
+        setAnnouncement(`${items[index].title}, ${index + 1} of ${items.length}`);
         settledIndex = index;
       }
     };
@@ -85,23 +86,23 @@ export default function BitsAndPiecesSection() {
       observer.disconnect();
       track.removeEventListener(event, listener);
     };
-  }, []);
+  }, [items]);
 
   function navigate(index: number, behavior: ScrollBehavior = "auto") {
-    if (!canScroll || index < 0 || index >= pieces.length) return;
+    if (!canScroll || index < 0 || index >= items.length) return;
     setActiveIndex(index);
     trackRef.current?.scrollTo({ left: positions.current[index], behavior });
   }
 
   return (
     <section
-      aria-labelledby="bits-heading"
+      aria-labelledby="component-carousel-heading"
       aria-roledescription="carousel"
       className="[--preview-width:min(85cqw,29.75rem)] sm:[--preview-width:min(70cqw,24.5rem)]"
     >
-      <SectionHeader id="bits-heading" title="And some things just for fun">
+      <SectionHeader id="component-carousel-heading" title="And some things just for fun">
         <div
-          hidden={pieces.length === 1}
+          hidden={items.length === 1}
           className="-my-0.75 flex shrink-0 gap-1 pointer-coarse:-mx-2 pointer-coarse:-my-2.75 pointer-coarse:gap-0"
         >
           {([-1, 1] as const).map((direction) => (
@@ -109,9 +110,9 @@ export default function BitsAndPiecesSection() {
               key={direction}
               type="button"
               aria-label={direction === -1 ? "Previous preview" : "Next preview"}
-              aria-controls="bits-previews"
+              aria-controls="component-carousel-track"
               disabled={!canScroll}
-              aria-disabled={!canScroll || (direction === -1 ? activeIndex === 0 : activeIndex === pieces.length - 1)}
+              aria-disabled={!canScroll || (direction === -1 ? activeIndex === 0 : activeIndex === items.length - 1)}
               onClick={() => navigate(activeIndex + direction)}
               className="group grid size-7 cursor-pointer place-items-center rounded-md text-neutral-600 focus-visible:outline-2 focus-visible:outline-offset-2 aria-disabled:cursor-default aria-disabled:opacity-30 pointer-coarse:size-11"
             >
@@ -123,17 +124,17 @@ export default function BitsAndPiecesSection() {
         </div>
       </SectionHeader>
       <div
-        id="bits-previews"
+        id="component-carousel-track"
         ref={trackRef}
         tabIndex={canScroll ? 0 : undefined}
         role="group"
         aria-label="Component previews"
         className="relative mx-[calc((100%-100cqw)/2)] flex w-[100cqw] snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain px-[calc((100cqw-100%)/2)] pb-2 scrollbar-none [&::-webkit-scrollbar]:hidden motion-safe:scroll-smooth focus-visible:outline-2 focus-visible:outline-offset-4"
       >
-        {pieces.map((piece, index) => (
+        {items.map((item, index) => (
           <div
-            key={piece.slug}
-            id={`preview-${piece.slug}`}
+            key={item.slug}
+            id={`preview-${item.slug}`}
             role="group"
             aria-roledescription="slide"
             aria-labelledby={`preview-title-${index}`}
@@ -146,16 +147,16 @@ export default function BitsAndPiecesSection() {
             }}
             className="flex basis-(--preview-width) shrink-0 snap-start flex-col gap-2"
           >
-            <PiecePreview piece={piece} />
+            {item.preview}
             <Link
-              href={`/things/${piece.slug}`}
+              href={`/things/${item.slug}`}
               onNavigate={() => {
-                lastPreview = { hash: `#preview-${piece.slug}`, top: window.scrollY };
+                lastPreview = { hash: `#preview-${item.slug}`, top: window.scrollY };
               }}
               className="-my-1 flex min-h-7 items-center gap-0.5 rounded-sm text-sm text-neutral-500 hover:text-neutral-800 focus-visible:text-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 motion-safe:transition-colors"
             >
               <h3 id={`preview-title-${index}`} className="font-normal">
-                {piece.title}
+                {item.title}
               </h3>
               <ChevronRight aria-hidden="true" className="size-3.5 shrink-0" />
             </Link>

@@ -1,10 +1,13 @@
 import { ViewTransition } from "react";
 
-import BitsAndPiecesSection from "./_components/bits-and-pieces-section";
+import ComponentCarousel from "./_components/component-carousel";
+import { getComponentPreviews } from "./_components/component-preview";
 import IntroductionSection from "./_components/introduction-section";
 import ProjectsSection from "./_components/projects-section";
 
-export default function Home() {
+export default async function Home() {
+  const previews = await getComponentPreviews();
+
   return (
     <ViewTransition enter="home" default="none">
       <div className="@container px-6 sm:px-8">
@@ -12,7 +15,7 @@ export default function Home() {
           <main className="flex flex-col gap-10 pt-12 text-left sm:gap-12 sm:pt-20">
             <IntroductionSection />
             <ProjectsSection />
-            <BitsAndPiecesSection />
+            <ComponentCarousel items={previews} />
           </main>
         </div>
       </div>
