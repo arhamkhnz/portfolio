@@ -21,7 +21,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang={site.language}
-      className={`${geistSans.variable} ${geistMono.variable} h-full overscroll-y-none antialiased scrollbar-gutter-stable`}
+      data-scroll-behavior="smooth"
+      className={`${geistSans.variable} ${geistMono.variable} h-full overscroll-y-none antialiased scrollbar-gutter-stable motion-safe:scroll-smooth`}
     >
       <body className="min-h-full bg-background font-sans text-base text-foreground">
         <script

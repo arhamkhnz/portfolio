@@ -1,6 +1,7 @@
 import { tenderLayerUrl } from "@/config/project-links";
 import { socialLinks } from "@/config/social-links";
 
+import ContactHighlight from "./contact-highlight";
 import ProfileAvatar from "./profile-avatar";
 
 export default function IntroductionSection() {
@@ -29,28 +30,30 @@ export default function IntroductionSection() {
           , my first desktop app, inspired by our family business (a story for another day).
         </p>
         <p>I&apos;m a bit of a nomad, currently back home in Bhopal.</p>
-        <p>
-          Find me on{" "}
-          <a href={socialLinks.x} target="_blank" rel="noopener">
-            X
-          </a>{" "}
-          or{" "}
-          <a href={socialLinks.github} target="_blank" rel="noopener">
-            GitHub
-          </a>
-          , or reach out via{" "}
-          <a href={socialLinks.email} target="_blank" rel="noopener">
-            email
-          </a>
-          . I go by <span className="font-[450]">arhamkhnz</span> pretty much everywhere.
-        </p>
-        <p>
-          You can also{" "}
-          <a href={socialLinks.cal} target="_blank" rel="noopener">
-            schedule a call
-          </a>
-          . Just a heads up, I&apos;m not very good at corporate buzzword bingo.
-        </p>
+        <ContactHighlight>
+          <p>
+            Find me on{" "}
+            <a href={socialLinks.x} target="_blank" rel="noopener">
+              X
+            </a>{" "}
+            or{" "}
+            <a href={socialLinks.github} target="_blank" rel="noopener">
+              GitHub
+            </a>
+            , or reach out via{" "}
+            <a href={socialLinks.email} target="_blank" rel="noopener">
+              email
+            </a>
+            . I go by <span className="font-[450]">arhamkhnz</span> pretty much everywhere.
+          </p>
+          <p>
+            You can also{" "}
+            <a href={socialLinks.cal} target="_blank" rel="noopener">
+              schedule a call
+            </a>
+            . Just a heads up, I&apos;m not very good at corporate buzzword bingo.
+          </p>
+        </ContactHighlight>
       </div>
     </section>
   );

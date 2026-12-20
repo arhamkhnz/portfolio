@@ -44,8 +44,38 @@
   }
 }
 
+@keyframes circle-contact {
+  0% {
+    opacity: 1;
+    stroke-dashoffset: 1;
+  }
+  20%,
+  85% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
 @layer components {
-  #portfolio-intro a {
+  #contact path {
+    opacity: 0;
+    stroke-dasharray: 1 2;
+  }
+
+  #contact[data-highlight] path {
+    animation: circle-contact 4s ease-in-out;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation-timing-function: steps(1, start);
+    }
+  }
+
+  #portfolio-intro a,
+  #portfolio-footer :is(a, button) {
     background:
       linear-gradient(currentColor, currentColor) left bottom / 0% 1px no-repeat,
       linear-gradient(var(--color-neutral-300), var(--color-neutral-300)) left bottom / 100% 1px no-repeat;

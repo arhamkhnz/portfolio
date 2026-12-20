@@ -3,6 +3,7 @@ import { ViewTransition } from "react";
 import ComponentCarousel from "./_components/component-carousel";
 import { getComponentPreviews } from "./_components/component-preview";
 import IntroductionSection from "./_components/introduction-section";
+import PortfolioFooter from "./_components/portfolio-footer";
 import ProjectsSection from "./_components/projects-section";
 
 export default async function Home() {
@@ -17,6 +18,7 @@ export default async function Home() {
             <ProjectsSection />
             <ComponentCarousel items={previews} />
           </main>
+          <PortfolioFooter />
         </div>
       </div>
     </ViewTransition>
