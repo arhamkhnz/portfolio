@@ -11,8 +11,11 @@ export default async function Home() {
 
   return (
     <ViewTransition enter="home" default="none">
-      <div className="@container px-6 sm:px-8">
-        <div className="mx-auto max-w-142.5 pb-16 selection:bg-neutral-200" id="top">
+      <div className="@container relative isolate">
+        <div
+          className="mx-auto w-[calc(100%-3rem)] max-w-142.5 selection:bg-neutral-200 sm:w-[calc(100%-4rem)]"
+          id="top"
+        >
           <main className="flex flex-col gap-10 pt-12 text-left sm:gap-12 sm:pt-20">
             <IntroductionSection />
             <ProjectsSection />

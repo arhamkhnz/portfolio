@@ -1,7 +1,6 @@
-import { ArrowLeft } from "@keyline-icons/react/icons/arrow-left";
 import type { Metadata } from "next";
-import Link from "next/link";
 
+import { BackToPreviews } from "@/app/_components/component-carousel";
 import { componentDemos } from "@/app/_components/demos/component-demos";
 import { site } from "@/config/metadata";
 import { getComponentDocs, getComponentFiles } from "@/lib/component-docs";
@@ -38,15 +37,7 @@ export default async function ComponentDocsPage({ params }: PageProps<"/things/[
       <header>
         <div className="flex items-center justify-between gap-4">
           <h1 className="text-lg font-[450]">{title}</h1>
-          <Link
-            href={`/#preview-${slug}`}
-            scroll={false}
-            aria-label="Back to previews"
-            className="relative -mr-2.5 flex h-7 shrink-0 items-center gap-1 rounded-md px-2.5 text-sm text-neutral-500 hover:text-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 pointer-coarse:after:absolute pointer-coarse:after:-inset-2"
-          >
-            <ArrowLeft aria-hidden="true" className="size-4" />
-            Back
-          </Link>
+          <BackToPreviews slug={slug} />
         </div>
         <p className="text-pretty text-neutral-600">{description}</p>
       </header>

@@ -4,9 +4,11 @@ import { type MouseEvent, useEffect, useRef, useState } from "react";
 
 import { socialLinks } from "@/config/social-links";
 
+import TechStack from "./tech-stack";
+
 const repository = `${socialLinks.github}/portfolio`;
 const questions = [
-  { id: "stack", label: "What's your tech stack?" },
+  { id: "stack", label: "What do you build with?" },
   { id: "steal", label: "Can I steal this website?" },
 ] as const;
 
@@ -45,11 +47,16 @@ export default function PortfolioFooter() {
     if (answer) footer.current?.scrollIntoView({ block: "nearest" });
   }, [answer]);
 
+  function closeStack() {
+    trigger.current?.focus({ preventScroll: true });
+    setAnswer(null);
+  }
+
   return (
     <footer
       ref={footer}
       id="portfolio-footer"
-      className="mt-8 scroll-mb-16 border-t border-neutral-200/70 pt-4 text-[15px] leading-6 text-pretty text-neutral-800 sm:mt-10"
+      className={`mt-8 border-t border-neutral-200/70 pt-4 text-[15px] leading-6 text-pretty text-neutral-800 sm:mt-10 ${answer === "tools" ? "pb-4 lg:pb-16" : "pb-16"}`}
     >
       <p>
         You made it this far.{" "}
@@ -58,7 +65,7 @@ export default function PortfolioFooter() {
         </a>{" "}
         Or maybe you&apos;re wondering…
       </p>
-      <div className="mt-2 flex flex-wrap gap-x-5 gap-y-3 text-sm">
+      <div className="mt-2 flex flex-wrap gap-x-5 gap-y-3">
         {questions.map(({ id, label }) => (
           <button
             key={id}
@@ -73,10 +80,10 @@ export default function PortfolioFooter() {
           </button>
         ))}
       </div>
-      <div id="footer-answer" aria-live="polite" className="mt-3 flex flex-col items-start gap-2 empty:mt-0">
+      <div id="footer-answer" aria-live="polite" className="mt-2 flex flex-col items-start gap-2 empty:mt-0">
         {answer === "stack" && (
           <>
-            <p>Really? You came all this way for my package.json?</p>
+            <p>Really? You came all this way for my package.json? How much time have you got?</p>
             <button
               type="button"
               className="cursor-pointer focus-visible:outline-offset-2"
@@ -85,35 +92,21 @@ export default function PortfolioFooter() {
                 setAnswer("tools");
               }}
             >
-              Yeah, show me
+              Plenty. Show me.
             </button>
           </>
         )}
-        {answer === "tools" && (
-          <>
-            <p>
-              For this site? Next.js, TypeScript and Tailwind CSS. I use Motion and Base UI for the interactions and
-              MDX for the component docs.
-            </p>
-            <a href={`${repository}/blob/main/package.json`} target="_blank" rel="noopener">
-              Here&apos;s the actual package.json
-            </a>
-          </>
-        )}
+        {answer === "tools" && <TechStack onClose={closeStack} />}
         {answer === "steal" && (
           <>
             <p>
               Sure.{" "}
               <a href={repository} target="_blank" rel="noopener">
                 Grab the code on GitHub
-              </a>{" "}
-              and keep the{" "}
-              <a href={`${repository}/blob/main/LICENSE`} target="_blank" rel="noopener">
-                MIT license
-              </a>{" "}
-              with it.
+              </a>
+              .
             </p>
-            <p>Bring your own childhood photo, though.</p>
+            <p>You didn’t have to scroll this far to ask.</p>
           </>
         )}
       </div>
