@@ -1,5 +1,6 @@
 import item from "../../../../public/r/radial-menu.json";
 import { Installation } from "./installation";
+import { PropsTable } from "./props-table";
 import { UsageExample } from "./usage-example";
 
 const example = `"use client";
@@ -55,26 +56,7 @@ export function RadialMenuDocs() {
         <p className="text-sm text-pretty text-neutral-600">
           Each menu item needs a unique numeric ID, a label and a Lucide icon. All sizes are in pixels.
         </p>
-        <table className="w-full text-left text-[13px] leading-5">
-          <thead className="text-neutral-500">
-            <tr>
-              <th className="pb-2 font-normal">Prop</th>
-              <th className="px-2 pb-2 font-normal">Type</th>
-              <th className="pb-2 text-right font-normal">Default</th>
-            </tr>
-          </thead>
-          <tbody>
-            {props.map(([prop, type, value]) => (
-              <tr key={prop} className="border-t border-neutral-200">
-                <th scope="row" className="py-2 font-mono font-normal">
-                  {prop}
-                </th>
-                <td className="px-2 py-2 font-mono text-neutral-600">{type}</td>
-                <td className="py-2 text-right text-neutral-600">{value}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <PropsTable rows={props} />
       </section>
       <p className="border-t border-neutral-200 pt-4 text-sm text-pretty text-neutral-500 [&_a]:underline [&_a]:decoration-neutral-300 [&_a]:underline-offset-4 [&_a:hover]:text-neutral-800">
         Inspired by{" "}

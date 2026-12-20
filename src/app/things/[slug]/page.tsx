@@ -7,6 +7,7 @@ import { PiecePreview, pieces } from "@/app/_components/demos/pieces";
 import { site } from "@/config/metadata";
 
 import { PlayfulTodolistDocs } from "../_components/playful-todolist-docs";
+import { RadialIntroDocs } from "../_components/radial-intro-docs";
 import { RadialMenuDocs } from "../_components/radial-menu-docs";
 
 export function generateStaticParams() {
@@ -53,11 +54,12 @@ export default async function ThingPage({ params }: PageProps<"/things/[slug]">)
         <p className="text-pretty text-neutral-600">{piece.description}</p>
       </header>
       <div className="flex flex-col gap-4">
-        <PiecePreview piece={piece} />
+        <PiecePreview piece={piece} isDetail />
         {piece.details}
       </div>
       {piece.slug === "radial-menu" && <RadialMenuDocs />}
       {piece.slug === "playful-todolist" && <PlayfulTodolistDocs />}
+      {piece.slug === "radial-intro" && <RadialIntroDocs />}
     </main>
   );
 }

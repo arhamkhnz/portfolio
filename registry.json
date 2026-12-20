@@ -28,6 +28,19 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "radial-intro",
+      "type": "registry:ui",
+      "title": "Radial Intro",
+      "description": "Images fan out into a circle and stay upright as they orbit.",
+      "dependencies": ["motion"],
+      "files": [
+        {
+          "path": "src/components/ui/radial-intro.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }
