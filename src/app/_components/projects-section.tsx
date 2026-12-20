@@ -2,6 +2,8 @@ import { Star } from "@keyline-icons/react/icons/star";
 
 import { tenderLayerUrl } from "@/config/project-links";
 
+import SectionHeader from "./section-header";
+
 const projects = [
   {
     title: "TenderLayer",
@@ -34,8 +36,8 @@ const starCountFormatter = new Intl.NumberFormat("en-US", {
 
 export default function ProjectsSection() {
   return (
-    <section className="border-t border-neutral-200/70 pt-1 text-[15px] leading-5 text-neutral-800">
-      <h2 className="mb-4 leading-5.5 text-neutral-500">A few things I&apos;ve built</h2>
+    <section className="text-[15px] leading-5 text-neutral-800">
+      <SectionHeader title="A few things I've built" />
       <ul className="space-y-3">
         {projects.map((project) => (
           <li

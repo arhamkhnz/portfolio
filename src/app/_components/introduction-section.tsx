@@ -5,14 +5,15 @@ import ProfileAvatar from "./profile-avatar";
 
 export default function IntroductionSection() {
   return (
-    <section id="portfolio-intro" className="flex flex-col gap-3 text-[15px] leading-6 text-pretty text-neutral-800">
+    <section id="portfolio-intro" className="flex flex-col gap-4 text-[15px] leading-6 text-pretty text-neutral-800">
       <ProfileAvatar />
-      <h1 id="intro-heading" className="mt-2 font-normal">
-        <span className="font-[450]">Hey, I&apos;m Arham.</span>
-        <br />
-        A software engineer trying to make software simpler. And yeah, learning a bit of design too.
-      </h1>
-      <div className="flex flex-col gap-3">
+      <div className="mt-1">
+        <h1 id="intro-heading" className="mb-1.5 text-base leading-[1.3] font-[450] tracking-[-0.015em] text-neutral-900">
+          Hey, I&apos;m Arham.
+        </h1>
+        <p>A software engineer trying to make software simpler. And yeah, learning a bit of design too.</p>
+      </div>
+      <div className="flex flex-col gap-4">
         <p>
           I started building websites in my teens. These days, I work on IoT + AI products, maintain a few open source
           projects and build things for fun.
@@ -29,12 +30,12 @@ export default function IntroductionSection() {
           Find me on{" "}
           <a href={socialLinks.x} target="_blank" rel="noopener">
             X
-          </a>
-          ,{" "}
+          </a>{" "}
+          or{" "}
           <a href={socialLinks.github} target="_blank" rel="noopener">
             GitHub
-          </a>{" "}
-          or reach out via{" "}
+          </a>
+          , or reach out via{" "}
           <a href={socialLinks.email} target="_blank" rel="noopener">
             email
           </a>

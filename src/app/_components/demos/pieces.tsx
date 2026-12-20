@@ -23,6 +23,27 @@ function Shortcut({ keys, action }: { keys: string[]; action: string }) {
 
 export const pieces = [
   {
+    slug: "radial-intro",
+    title: "Radial Intro",
+    description: "Images fan out into a circle and stay upright as they spin.",
+    Preview: RadialIntroDemo,
+    details: null,
+  },
+  {
+    slug: "playful-todolist",
+    title: "Playful Todo List",
+    description: "Check off a task to draw a wavy line through it.",
+    Preview: function PlayfulTodolistDemo() {
+      // The list already includes the same padding as the preview frame.
+      return (
+        <div className="-m-6">
+          <PlayfulTodolist />
+        </div>
+      );
+    },
+    details: null,
+  },
+  {
     slug: "radial-menu",
     title: "Radial Menu",
     description: "A circular menu with six actions. Right-click or long-press to open it.",
@@ -38,27 +59,6 @@ export const pieces = [
         <p>Your files and clipboard stay untouched.</p>
       </div>
     ),
-  },
-  {
-    slug: "playful-todolist",
-    title: "Playful Todolist",
-    description: "Check off a task to draw a wavy line through it.",
-    Preview: function PlayfulTodolistDemo() {
-      // The list already includes the same padding as the preview frame.
-      return (
-        <div className="-m-6">
-          <PlayfulTodolist />
-        </div>
-      );
-    },
-    details: null,
-  },
-  {
-    slug: "radial-intro",
-    title: "Radial Intro",
-    description: "Images fan out into a circle and stay upright as they spin.",
-    Preview: RadialIntroDemo,
-    details: null,
   },
 ];
 

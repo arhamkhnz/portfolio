@@ -7,6 +7,7 @@ import { ChevronRight } from "@keyline-icons/react/icons/chevron-right";
 import Link from "next/link";
 
 import { PiecePreview, pieces } from "./demos/pieces";
+import SectionHeader from "./section-header";
 
 let lastPreview: { hash: string; top: number } | undefined;
 
@@ -51,6 +52,9 @@ export default function BitsAndPiecesSection() {
       if (index < 0) return;
       setActiveIndex(index);
       if (index !== settledIndex) {
+        if (window.location.hash === `#${slides[settledIndex].id}`) {
+          window.history.replaceState(null, "", window.location.pathname + window.location.search);
+        }
         setAnnouncement(`${pieces[index].title}, ${index + 1} of ${pieces.length}`);
         settledIndex = index;
       }
@@ -93,15 +97,12 @@ export default function BitsAndPiecesSection() {
     <section
       aria-labelledby="bits-heading"
       aria-roledescription="carousel"
-      className="border-t border-neutral-200/70 pt-1 [--preview-width:min(85cqw,29.75rem)] sm:[--preview-width:min(70cqw,24.5rem)]"
+      className="[--preview-width:min(85cqw,29.75rem)] sm:[--preview-width:min(70cqw,24.5rem)]"
     >
-      <div className="flex items-center justify-between gap-4 pointer-coarse:gap-1">
-        <h2 id="bits-heading" className="text-[15px] leading-5.5 text-neutral-500">
-          And some things just for fun
-        </h2>
+      <SectionHeader id="bits-heading" title="And some things just for fun">
         <div
           hidden={pieces.length === 1}
-          className="-my-px flex gap-1 pointer-coarse:-my-2.75 pointer-coarse:-mr-2.5 pointer-coarse:gap-0"
+          className="-my-0.75 flex shrink-0 gap-1 pointer-coarse:-mx-2 pointer-coarse:-my-2.75 pointer-coarse:gap-0"
         >
           {([-1, 1] as const).map((direction) => (
             <button
@@ -112,22 +113,22 @@ export default function BitsAndPiecesSection() {
               disabled={!canScroll}
               aria-disabled={!canScroll || (direction === -1 ? activeIndex === 0 : activeIndex === pieces.length - 1)}
               onClick={() => navigate(activeIndex + direction)}
-              className="group grid size-6 cursor-pointer place-items-center rounded-md text-neutral-600 focus-visible:outline-2 focus-visible:outline-offset-2 aria-disabled:cursor-default aria-disabled:opacity-30 pointer-coarse:size-11"
+              className="group grid size-7 cursor-pointer place-items-center rounded-md text-neutral-600 focus-visible:outline-2 focus-visible:outline-offset-2 aria-disabled:cursor-default aria-disabled:opacity-30 pointer-coarse:size-11"
             >
-              <span className="grid size-6 place-items-center rounded-md border border-neutral-200 group-hover:bg-neutral-100">
+              <span className="grid size-7 place-items-center rounded-md border border-neutral-200 group-hover:bg-neutral-100">
                 <ArrowLeft className={`size-4 ${direction === 1 ? "rotate-180" : ""}`} />
               </span>
             </button>
           ))}
         </div>
-      </div>
+      </SectionHeader>
       <div
         id="bits-previews"
         ref={trackRef}
         tabIndex={canScroll ? 0 : undefined}
         role="group"
         aria-label="Component previews"
-        className="relative mx-[calc((100%-100cqw)/2)] mt-4 flex w-[100cqw] snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain px-[calc((100cqw-100%)/2)] pb-2 scrollbar-none [&::-webkit-scrollbar]:hidden motion-safe:scroll-smooth focus-visible:outline-2 focus-visible:outline-offset-4"
+        className="relative mx-[calc((100%-100cqw)/2)] flex w-[100cqw] snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain px-[calc((100cqw-100%)/2)] pb-2 scrollbar-none [&::-webkit-scrollbar]:hidden motion-safe:scroll-smooth focus-visible:outline-2 focus-visible:outline-offset-4"
       >
         {pieces.map((piece, index) => (
           <div

@@ -12,13 +12,9 @@ export function PlayfulTodolistDocs() {
   return (
     <div className="mt-3 flex min-w-0 flex-col gap-8 border-t border-neutral-200 pt-6">
       <Installation name={item.name} dependencies={item.dependencies} file={item.files[0]} />
-      <section className="flex flex-col gap-3">
-        <h2 className="font-[450]">Usage</h2>
-        <p className="text-sm text-pretty text-neutral-600">
-          Edit <code>checkboxItems</code> in the component to change the tasks or start with some checked.
-        </p>
-        <UsageExample example={example} />
-      </section>
+      <UsageExample example={example} sourcePath={item.files[0].path}>
+        Edit <code>checkboxItems</code> in the component to change the tasks or start with some checked.
+      </UsageExample>
       <p className="border-t border-neutral-200 pt-4 text-sm text-pretty text-neutral-500 [&_a]:underline [&_a]:decoration-neutral-300 [&_a]:underline-offset-4 [&_a:hover]:text-neutral-800">
         Inspired by{" "}
         <a href="https://x.com/azhassan_/status/1927027648066207791" target="_blank" rel="noopener">

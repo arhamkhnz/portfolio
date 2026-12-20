@@ -37,7 +37,7 @@ export default async function ThingPage({ params }: PageProps<"/things/[slug]">)
   const piece = await getPiece(params);
 
   return (
-    <main className="mx-auto box-content flex max-w-135 flex-col gap-5 px-5 pt-10 pb-16 text-[15px] leading-6 text-neutral-800 sm:px-8 sm:pt-16">
+    <main className="mx-auto box-content flex max-w-142.5 flex-col gap-5 px-6 pt-10 pb-16 text-[15px] leading-6 text-neutral-800 sm:px-8 sm:pt-16">
       <header>
         <div className="flex items-center justify-between gap-4">
           <h1 className="text-lg font-[450]">{piece.title}</h1>

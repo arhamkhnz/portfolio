@@ -25,13 +25,9 @@ export function RadialIntroDocs() {
   return (
     <div className="mt-3 flex min-w-0 flex-col gap-8 border-t border-neutral-200 pt-6">
       <Installation name={item.name} dependencies={item.dependencies} file={item.files[0]} />
-      <section className="flex flex-col gap-3">
-        <h2 className="font-[450]">Usage</h2>
-        <p className="text-sm text-pretty text-neutral-600">
-          Pass your images to <code>orbitItems</code>. The first image appears before the others fan out.
-        </p>
-        <UsageExample example={example} />
-      </section>
+      <UsageExample example={example} sourcePath={item.files[0].path}>
+        Pass your images to <code>orbitItems</code>. The first image appears before the others fan out.
+      </UsageExample>
       <section className="flex flex-col gap-3">
         <h2 className="font-[450]">Props</h2>
         <p className="text-sm text-pretty text-neutral-600">

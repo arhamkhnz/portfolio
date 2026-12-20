@@ -19,7 +19,7 @@
     {
       "name": "playful-todolist",
       "type": "registry:ui",
-      "title": "Playful Todolist",
+      "title": "Playful Todo List",
       "description": "A to-do list that draws a wavy line through completed tasks.",
       "dependencies": ["@base-ui/react", "motion"],
       "files": [
