@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowLeft } from "@keyline-icons/react/icons/arrow-left";
 import { useEffect, useRef, useState } from "react";
 
 const pieces = [{ title: "Simple block" }, { title: "Another block" }];
@@ -101,19 +102,7 @@ export default function BitsAndPiecesSection() {
               onClick={() => navigate(direction)}
               className="flex size-7 cursor-pointer items-center justify-center rounded-md border border-neutral-200 text-neutral-600 hover:bg-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-2 aria-disabled:cursor-default aria-disabled:opacity-30"
             >
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className={`size-4 ${direction === 1 ? "rotate-180" : ""}`}
-                aria-hidden="true"
-              >
-                <path d="m12 19-7-7 7-7" />
-                <path d="M19 12H5" />
-              </svg>
+              <ArrowLeft className={`size-4 ${direction === 1 ? "rotate-180" : ""}`} />
             </button>
           ))}
         </div>

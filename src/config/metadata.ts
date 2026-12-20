@@ -51,6 +51,7 @@ export const siteStructuredData = {
       "@type": "Person",
       "@id": `${site.url}/#person`,
       name: site.name,
+      alternateName: ["Mohammed Arham Khan", "arhamkhnz"],
       url: site.url,
       image: new URL("/images/avatar-childhood.png", site.url).href,
       description: site.description,
