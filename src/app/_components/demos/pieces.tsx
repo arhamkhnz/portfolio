@@ -1,5 +1,7 @@
 import { ViewTransition } from "react";
 
+import { PlayfulTodolist } from "@/components/ui/playful-todolist";
+
 import { RadialMenuDemo } from "./radial-menu-demo";
 
 function Shortcut({ keys, action }: { keys: string[]; action: string }) {
@@ -36,6 +38,20 @@ export const pieces = [
       </div>
     ),
   },
+  {
+    slug: "playful-todolist",
+    title: "Playful Todolist",
+    description: "Check off a task to draw a wavy line through it.",
+    Preview: function PlayfulTodolistDemo() {
+      // The list already includes the same padding as the preview frame.
+      return (
+        <div className="-m-6">
+          <PlayfulTodolist />
+        </div>
+      );
+    },
+    details: null,
+  },
 ];
 
 export function PiecePreview({ piece }: { piece: (typeof pieces)[number] }) {
@@ -43,7 +59,7 @@ export function PiecePreview({ piece }: { piece: (typeof pieces)[number] }) {
     <ViewTransition name={`preview-${piece.slug}`} share="preview" default="none">
       <div className="@container-size grid aspect-square max-h-104 w-full place-items-center rounded-lg border border-neutral-200 bg-neutral-100 p-6">
         <ViewTransition name={`demo-${piece.slug}`} share="preview" default="none">
-          <div>
+          <div className="min-w-0 max-w-full">
             <piece.Preview />
           </div>
         </ViewTransition>

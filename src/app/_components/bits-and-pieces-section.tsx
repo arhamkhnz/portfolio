@@ -3,7 +3,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
 
 import { ArrowLeft } from "@keyline-icons/react/icons/arrow-left";
-import { ArrowRight } from "@keyline-icons/react/icons/arrow-right";
+import { ChevronRight } from "@keyline-icons/react/icons/chevron-right";
 import Link from "next/link";
 
 import { PiecePreview, pieces } from "./demos/pieces";
@@ -151,12 +151,12 @@ export default function BitsAndPiecesSection() {
               onNavigate={() => {
                 lastPreview = { hash: `#preview-${piece.slug}`, top: window.scrollY };
               }}
-              className="-my-1 flex min-h-7 items-center gap-0.5 rounded-sm text-sm text-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2"
+              className="-my-1 flex min-h-7 items-center gap-0.5 rounded-sm text-sm text-neutral-500 hover:text-neutral-800 focus-visible:text-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 motion-safe:transition-colors"
             >
               <h3 id={`preview-title-${index}`} className="font-normal">
                 {piece.title}
               </h3>
-              <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
+              <ChevronRight aria-hidden="true" className="size-3.5 shrink-0" />
             </Link>
           </div>
         ))}

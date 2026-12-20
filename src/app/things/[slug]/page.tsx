@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { PiecePreview, pieces } from "@/app/_components/demos/pieces";
 import { site } from "@/config/metadata";
 
+import { PlayfulTodolistDocs } from "../_components/playful-todolist-docs";
 import { RadialMenuDocs } from "../_components/radial-menu-docs";
 
 export function generateStaticParams() {
@@ -56,6 +57,7 @@ export default async function ThingPage({ params }: PageProps<"/things/[slug]">)
         {piece.details}
       </div>
       {piece.slug === "radial-menu" && <RadialMenuDocs />}
+      {piece.slug === "playful-todolist" && <PlayfulTodolistDocs />}
     </main>
   );
 }

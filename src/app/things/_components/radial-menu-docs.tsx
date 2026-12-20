@@ -1,6 +1,6 @@
 import item from "../../../../public/r/radial-menu.json";
-import { CopyButton } from "./copy-button";
 import { Installation } from "./installation";
+import { UsageExample } from "./usage-example";
 
 const example = `"use client";
 
@@ -48,15 +48,7 @@ export function RadialMenuDocs() {
         <p className="text-sm text-pretty text-neutral-600">
           Pass your actions to <code>menuItems</code>. When someone picks one, <code>onSelect</code> receives that item.
         </p>
-        <div className="rounded-lg border border-neutral-200 bg-neutral-100">
-          <div className="flex items-center justify-between border-b border-neutral-200/80 py-1 pr-2 pl-3.5">
-            <span className="text-[13px] text-neutral-600">example.tsx</span>
-            <CopyButton text={example} label="Copy usage example" />
-          </div>
-          <pre className="p-3.5 text-xs leading-5 wrap-anywhere whitespace-pre-wrap sm:text-[13px]">
-            <code>{example}</code>
-          </pre>
-        </div>
+        <UsageExample example={example} />
       </section>
       <section className="flex flex-col gap-3">
         <h2 className="font-[450]">Props</h2>
