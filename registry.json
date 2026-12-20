@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "arhamkhnz",
+  "homepage": "https://arhamkhnz.com",
+  "items": [
+    {
+      "name": "radial-menu",
+      "type": "registry:ui",
+      "title": "Radial Menu",
+      "description": "A circular context menu with keyboard and touch support.",
+      "dependencies": ["@base-ui/react", "cn", "lucide-react", "motion"],
+      "files": [
+        {
+          "path": "src/components/ui/radial-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

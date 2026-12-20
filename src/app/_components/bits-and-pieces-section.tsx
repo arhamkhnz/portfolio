@@ -1,108 +1,122 @@
 "use client";
 
+import { useLayoutEffect, useRef, useState } from "react";
+
 import { ArrowLeft } from "@keyline-icons/react/icons/arrow-left";
-import { useEffect, useRef, useState } from "react";
+import { ArrowRight } from "@keyline-icons/react/icons/arrow-right";
+import Link from "next/link";
 
-const pieces = [{ title: "Simple block" }, { title: "Another block" }];
+import { PiecePreview, pieces } from "./demos/pieces";
 
-function getSlidePosition(track: HTMLDivElement, slide: HTMLElement) {
-  const inset = parseFloat(getComputedStyle(track).paddingLeft);
-  return Math.max(0, Math.min(slide.offsetLeft - inset, track.scrollWidth - track.clientWidth));
-}
+let lastPreview: { hash: string; top: number } | undefined;
 
 export default function BitsAndPiecesSection() {
   const trackRef = useRef<HTMLDivElement>(null);
-  const pendingIndex = useRef<number | null>(null);
-  const [position, setPosition] = useState({ previous: false, next: true });
+  const positions = useRef<number[]>([]);
+  const [canScroll, setCanScroll] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(0);
   const [announcement, setAnnouncement] = useState("");
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const track = trackRef.current;
     if (!track) return;
 
-    track.scrollTo({ left: 0, behavior: "instant" });
-
+    const slides = Array.from(track.children) as HTMLElement[];
+    const last = slides[slides.length - 1];
+    if (!last) return;
+    const target = slides.find((slide) => `#${slide.id}` === window.location.hash);
+    let settledIndex = target ? slides.indexOf(target) : 0;
     let timer: ReturnType<typeof setTimeout>;
-    let lastIndex = 0;
-    const update = () => {
-      track.style.scrollPaddingInline = getComputedStyle(track).paddingLeft;
-      setPosition({
-        previous: track.scrollLeft > 1,
-        next: track.scrollLeft + track.clientWidth < track.scrollWidth - 1,
-      });
+
+    const measure = () => {
+      const inset = parseFloat(getComputedStyle(track).paddingLeft);
+      // Ignore the trailing gutter when all previews already fit at their starting positions.
+      const fits = last.offsetLeft + last.offsetWidth <= track.clientWidth;
+      track.style.paddingRight = fits ? "0px" : "";
+      track.style.scrollPaddingInline = `${inset}px`;
+
+      const max = track.scrollWidth - track.clientWidth;
+      positions.current = slides.map((slide) => Math.max(0, Math.min(slide.offsetLeft - inset, max)));
+      if (fits) {
+        settledIndex = 0;
+        setAnnouncement("");
+      }
+      setCanScroll(!fits);
+      setActiveIndex(settledIndex);
+      track.scrollTo({ left: positions.current[settledIndex], behavior: "instant" });
     };
+
     const settle = () => {
-      const index = Array.from(track.children).findIndex(
-        (slide) => Math.abs(getSlidePosition(track, slide as HTMLElement) - track.scrollLeft) < 2,
-      );
-      if (index >= 0 && index !== lastIndex) {
+      const index = positions.current.findIndex((left) => Math.abs(left - track.scrollLeft) < 2);
+      if (index < 0) return;
+      setActiveIndex(index);
+      if (index !== settledIndex) {
         setAnnouncement(`${pieces[index].title}, ${index + 1} of ${pieces.length}`);
-        lastIndex = index;
-      }
-      pendingIndex.current = null;
-      update();
-    };
-    const nativeScrollEnd = "onscrollend" in track;
-    const onScroll = () => {
-      update();
-      if (!nativeScrollEnd) {
-        clearTimeout(timer);
-        timer = setTimeout(settle, 150);
+        settledIndex = index;
       }
     };
-    const observer = new ResizeObserver(update);
-    observer.observe(track);
-    track.addEventListener("scroll", onScroll, { passive: true });
-    if (nativeScrollEnd) track.addEventListener("scrollend", settle);
-    update();
+    const debounceSettle = () => {
+      clearTimeout(timer);
+      timer = setTimeout(settle, 150);
+    };
+
+    if (target) {
+      measure();
+      if (lastPreview?.hash === window.location.hash) {
+        window.scrollTo({ top: lastPreview.top, behavior: "instant" });
+      } else {
+        target.scrollIntoView({ behavior: "instant", block: "nearest" });
+      }
+    }
+
+    const observer = new ResizeObserver(measure);
+    observer.observe(track, { box: "border-box" });
+    observer.observe(slides[0], { box: "border-box" });
+    const event = "onscrollend" in track ? "scrollend" : "scroll";
+    const listener = event === "scrollend" ? settle : debounceSettle;
+    track.addEventListener(event, listener, { passive: true });
 
     return () => {
       clearTimeout(timer);
       observer.disconnect();
-      track.removeEventListener("scroll", onScroll);
-      track.removeEventListener("scrollend", settle);
+      track.removeEventListener(event, listener);
     };
   }, []);
 
-  function navigate(direction: -1 | 1) {
-    const track = trackRef.current;
-    if (!track || (direction === -1 ? !position.previous : !position.next)) return;
-    const slides = Array.from(track.children) as HTMLElement[];
-    const nearest = slides.reduce(
-      (closest, slide, index) =>
-        Math.abs(getSlidePosition(track, slide) - track.scrollLeft) <
-        Math.abs(getSlidePosition(track, slides[closest]) - track.scrollLeft)
-          ? index
-          : closest,
-      0,
-    );
-    const index = Math.max(0, Math.min(slides.length - 1, (pendingIndex.current ?? nearest) + direction));
-    pendingIndex.current = index;
-    track.scrollTo({ left: getSlidePosition(track, slides[index]) });
+  function navigate(index: number, behavior: ScrollBehavior = "auto") {
+    if (!canScroll || index < 0 || index >= pieces.length) return;
+    setActiveIndex(index);
+    trackRef.current?.scrollTo({ left: positions.current[index], behavior });
   }
 
   return (
     <section
       aria-labelledby="bits-heading"
       aria-roledescription="carousel"
-      className="[--preview-width:min(85cqw,29.75rem)] sm:[--preview-width:min(70cqw,24.5rem)]"
+      className="border-t border-neutral-200/70 pt-1 [--preview-width:min(85cqw,29.75rem)] sm:[--preview-width:min(70cqw,24.5rem)]"
     >
-      <div className="flex items-center justify-between gap-4 border-b border-neutral-200 pb-2">
-        <h2 id="bits-heading" className="text-base leading-relaxed font-normal text-neutral-500">
-          Bits &amp; Pieces
+      <div className="flex items-center justify-between gap-4 pointer-coarse:gap-1">
+        <h2 id="bits-heading" className="text-[15px] leading-5.5 text-neutral-500">
+          And some things just for fun
         </h2>
-        <div className="flex gap-1">
+        <div
+          hidden={pieces.length === 1}
+          className="-my-px flex gap-1 pointer-coarse:-my-2.75 pointer-coarse:-mr-2.5 pointer-coarse:gap-0"
+        >
           {([-1, 1] as const).map((direction) => (
             <button
               key={direction}
               type="button"
               aria-label={direction === -1 ? "Previous preview" : "Next preview"}
               aria-controls="bits-previews"
-              aria-disabled={direction === -1 ? !position.previous : !position.next}
-              onClick={() => navigate(direction)}
-              className="flex size-7 cursor-pointer items-center justify-center rounded-md border border-neutral-200 text-neutral-600 hover:bg-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-2 aria-disabled:cursor-default aria-disabled:opacity-30"
+              disabled={!canScroll}
+              aria-disabled={!canScroll || (direction === -1 ? activeIndex === 0 : activeIndex === pieces.length - 1)}
+              onClick={() => navigate(activeIndex + direction)}
+              className="group grid size-6 cursor-pointer place-items-center rounded-md text-neutral-600 focus-visible:outline-2 focus-visible:outline-offset-2 aria-disabled:cursor-default aria-disabled:opacity-30 pointer-coarse:size-11"
             >
-              <ArrowLeft className={`size-4 ${direction === 1 ? "rotate-180" : ""}`} />
+              <span className="grid size-6 place-items-center rounded-md border border-neutral-200 group-hover:bg-neutral-100">
+                <ArrowLeft className={`size-4 ${direction === 1 ? "rotate-180" : ""}`} />
+              </span>
             </button>
           ))}
         </div>
@@ -110,25 +124,40 @@ export default function BitsAndPiecesSection() {
       <div
         id="bits-previews"
         ref={trackRef}
-        tabIndex={0}
+        tabIndex={canScroll ? 0 : undefined}
         role="group"
         aria-label="Component previews"
-        className="relative mx-[calc((100%-100cqw)/2)] mt-4 flex w-[100cqw] snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain px-[calc((100cqw-100%)/2)] pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden motion-safe:scroll-smooth focus-visible:outline-2 focus-visible:outline-offset-4"
+        className="relative mx-[calc((100%-100cqw)/2)] mt-4 flex w-[100cqw] snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain px-[calc((100cqw-100%)/2)] pb-2 scrollbar-none [&::-webkit-scrollbar]:hidden motion-safe:scroll-smooth focus-visible:outline-2 focus-visible:outline-offset-4"
       >
         {pieces.map((piece, index) => (
           <div
-            key={piece.title}
+            key={piece.slug}
+            id={`preview-${piece.slug}`}
             role="group"
             aria-roledescription="slide"
-            aria-label={`${index + 1} of ${pieces.length}`}
-            className="flex basis-(--preview-width) shrink-0 snap-start flex-col gap-3"
+            aria-labelledby={`preview-title-${index}`}
+            onFocus={({ currentTarget, target }) => {
+              const track = trackRef.current;
+              if (!track || !currentTarget.contains(target) || !target.matches(":focus-visible")) return;
+              const slide = currentTarget.getBoundingClientRect();
+              const viewport = track.getBoundingClientRect();
+              if (slide.left < viewport.left - 1 || slide.right > viewport.right + 1) navigate(index, "instant");
+            }}
+            className="flex basis-(--preview-width) shrink-0 snap-start flex-col gap-2"
           >
-            <div className="flex aspect-square items-center justify-center rounded-lg border border-neutral-200 bg-neutral-100 p-6">
-              <div className="flex h-24 w-40 items-center justify-center rounded-lg border border-neutral-200 bg-white text-sm text-neutral-500 shadow-xs">
-                Simple block
-              </div>
-            </div>
-            <h3 className="text-sm font-normal text-neutral-500">{piece.title}</h3>
+            <PiecePreview piece={piece} />
+            <Link
+              href={`/things/${piece.slug}`}
+              onNavigate={() => {
+                lastPreview = { hash: `#preview-${piece.slug}`, top: window.scrollY };
+              }}
+              className="-my-1 flex min-h-7 items-center gap-0.5 rounded-sm text-sm text-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2"
+            >
+              <h3 id={`preview-title-${index}`} className="font-normal">
+                {piece.title}
+              </h3>
+              <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
+            </Link>
           </div>
         ))}
       </div>
