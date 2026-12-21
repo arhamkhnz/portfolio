@@ -69,7 +69,7 @@ export default async function ProjectsSection() {
   );
 
   return (
-    <section className="text-[15px] leading-5 text-neutral-800">
+    <section id="projects" className="text-[15px] leading-5 text-neutral-800">
       <SectionHeader title="A few things I've built" />
       <ul className="space-y-3">
         {projectsWithStars.map((project) => (

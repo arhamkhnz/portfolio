@@ -1,8 +1,75 @@
-import type { ReactNode } from "react";
+"use client";
+
+import { type MouseEvent, type ReactNode, useEffect, useRef } from "react";
+
+export function ContactLink({ children }: { children: ReactNode }) {
+  function scrollToContact(event: MouseEvent<HTMLAnchorElement>) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const contact = document.getElementById("contact");
+    if (!contact) return;
+
+    event.preventDefault();
+    contact.dispatchEvent(new Event("highlight-contact"));
+    contact.focus({ preventScroll: true });
+    contact.scrollIntoView({ block: "end" });
+  }
+
+  return (
+    <a href="#contact" onClick={scrollToContact}>
+      {children}
+    </a>
+  );
+}
 
 export default function ContactHighlight({ children }: { children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const contact = ref.current;
+    if (!contact) return;
+
+    let timer: number;
+    function cancel() {
+      window.clearTimeout(timer);
+      window.removeEventListener("scroll", afterScroll);
+    }
+
+    function afterScroll() {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        cancel();
+        contact?.setAttribute("data-highlight", "");
+      }, 100);
+    }
+
+    function highlight() {
+      contact?.removeAttribute("data-highlight");
+      window.addEventListener("scroll", afterScroll, { passive: true });
+      afterScroll();
+    }
+
+    function onHashChange() {
+      if (window.location.hash === "#contact") highlight();
+      else cancel();
+    }
+
+    onHashChange();
+    window.addEventListener("hashchange", onHashChange);
+    contact.addEventListener("highlight-contact", highlight);
+    return () => {
+      cancel();
+      window.removeEventListener("hashchange", onHashChange);
+      contact.removeEventListener("highlight-contact", highlight);
+    };
+  }, []);
+
   return (
-    <div id="contact" tabIndex={-1} className="relative flex scroll-mb-16 flex-col gap-4 outline-none">
+    <div
+      ref={ref}
+      id="contact"
+      tabIndex={-1}
+      className="relative flex scroll-mt-[40svh] scroll-mb-16 flex-col gap-4 outline-none"
+    >
       <svg
         aria-hidden="true"
         viewBox="0 0 600 160"

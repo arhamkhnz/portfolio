@@ -14,7 +14,7 @@ npx shadcn@latest add https://arhamkhnz.com/r/radial-menu.json
 
 The direct URL works without registering a namespace.
 
-[Browse all components](https://arhamkhnz.com/#component-carousel-heading) and pick one to see its install command, usage example and props. If you’d rather copy the source, open the **Manual** tab.
+[Browse all components](https://arhamkhnz.com/#things) and pick one to see its install command, usage example and props. If you’d rather copy the source, open the **Manual** tab.
 
 ## Run the site locally
 

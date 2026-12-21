@@ -74,8 +74,8 @@
     }
   }
 
-  #portfolio-intro a,
-  #portfolio-footer :is(a, button:not([data-block])) {
+  #about a,
+  #footer :is(a, button:not([data-block])) {
     background:
       linear-gradient(currentColor, currentColor) left bottom / 0% 1px no-repeat,
       linear-gradient(var(--color-neutral-300), var(--color-neutral-300)) left bottom / 100% 1px no-repeat;

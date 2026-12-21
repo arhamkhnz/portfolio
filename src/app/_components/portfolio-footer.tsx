@@ -1,9 +1,10 @@
 "use client";
 
-import { type MouseEvent, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { socialLinks } from "@/config/social-links";
 
+import { ContactLink } from "./contact-highlight";
 import TechStack from "./tech-stack";
 
 const repository = `${socialLinks.github}/portfolio`;
@@ -13,29 +14,6 @@ const questions = [
 ] as const;
 
 type Answer = (typeof questions)[number]["id"] | "tools" | null;
-
-function scrollToContact(event: MouseEvent<HTMLAnchorElement>) {
-  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  const contact = document.getElementById("contact");
-  if (!contact) return;
-
-  event.preventDefault();
-  contact.removeAttribute("data-highlight");
-  contact.focus({ preventScroll: true });
-
-  let timer: number;
-  function afterScroll() {
-    window.clearTimeout(timer);
-    timer = window.setTimeout(() => {
-      window.removeEventListener("scroll", afterScroll);
-      contact?.setAttribute("data-highlight", "");
-    }, 100);
-  }
-
-  window.addEventListener("scroll", afterScroll, { passive: true });
-  contact.scrollIntoView({ block: "end" });
-  afterScroll();
-}
 
 export default function PortfolioFooter() {
   const [answer, setAnswer] = useState<Answer>(null);
@@ -55,15 +33,11 @@ export default function PortfolioFooter() {
   return (
     <footer
       ref={footer}
-      id="portfolio-footer"
+      id="footer"
       className={`mt-8 border-t border-neutral-200/70 pt-4 text-[15px] leading-6 text-pretty text-neutral-800 sm:mt-10 ${answer === "tools" ? "pb-4 lg:pb-16" : "pb-16"}`}
     >
       <p>
-        You made it this far.{" "}
-        <a href="#contact" onClick={scrollToContact}>
-          Wanna talk?
-        </a>{" "}
-        Or maybe you&apos;re wondering…
+        You made it this far. <ContactLink>Wanna talk?</ContactLink> Or maybe you&apos;re wondering…
       </p>
       <div className="mt-2 flex flex-wrap gap-x-5 gap-y-3">
         {questions.map(({ id, label }) => (

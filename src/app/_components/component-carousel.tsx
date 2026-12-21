@@ -163,7 +163,7 @@ export default function ComponentCarousel({ items }: { items: CarouselItem[] }) 
   }
 
   return (
-    <section aria-labelledby="component-carousel-heading" aria-roledescription="carousel">
+    <section id="things" aria-labelledby="component-carousel-heading" aria-roledescription="carousel">
       <SectionHeader id="component-carousel-heading" title="And some things just for fun">
         <div
           hidden={items.length === 1}

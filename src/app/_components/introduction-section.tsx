@@ -6,7 +6,7 @@ import ProfileAvatar from "./profile-avatar";
 
 export default function IntroductionSection() {
   return (
-    <section id="portfolio-intro" className="flex flex-col gap-4 text-[15px] leading-6 text-pretty text-neutral-800">
+    <section id="about" className="flex flex-col gap-4 text-[15px] leading-6 text-pretty text-neutral-800">
       <ProfileAvatar />
       <div className="mt-1">
         <h1
