@@ -1,28 +1,26 @@
 import type { Metadata } from "next";
 
 import { BackToPreviews } from "@/app/_components/component-carousel";
-import { componentDemos } from "@/app/_components/demos/component-demos";
-import { site } from "@/config/metadata";
+import { site, siteMetadata, socialImageSize } from "@/config/metadata";
 import { getComponentDocs, getComponentFiles } from "@/lib/component-docs";
 
 import { createMdxComponents } from "../_components/create-mdx-components";
 
-export function generateStaticParams() {
-  return componentDemos.map(({ slug }) => ({ slug }));
-}
+export { generateStaticParams } from "@/lib/component-docs";
 
 export async function generateMetadata({ params }: PageProps<"/things/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const { title: name, description } = await getComponentDocs(slug);
   const title = `${name} | ${site.name}`;
   const url = `/things/${slug}`;
+  const images = [{ url: `${url}/preview.png`, alt: `${name} by ${site.name}. ${description}`, ...socialImageSize }];
 
   return {
     title,
     description,
     alternates: { canonical: url },
-    openGraph: { title, description, url },
-    twitter: { title, description },
+    openGraph: { ...siteMetadata.openGraph, title, description, url, images },
+    twitter: { ...siteMetadata.twitter, title, description, images },
   };
 }
 

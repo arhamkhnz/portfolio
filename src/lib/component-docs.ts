@@ -12,6 +12,10 @@ type ComponentDocsModule = {
   default: MDXContent;
 };
 
+export function generateStaticParams() {
+  return componentDemos.map(({ slug }) => ({ slug }));
+}
+
 export async function getComponentDocs(slug: string) {
   const demo = componentDemos.find((entry) => entry.slug === slug);
   if (!demo) notFound();

@@ -5,15 +5,18 @@ import { socialLinks } from "./social-links";
 export const site = {
   name: "Arham Khan",
   title: "Arham Khan | Software Engineer",
+  socialImageAlt: "Making software simpler, with a hand drawn blue smiley.",
   description:
-    "A software engineer trying to make software simpler. Building products, maintaining open source projects and learning a bit of design along the way.",
+    "A software engineer trying to make software simpler. I build products, maintain open source projects and learn a bit of design along the way.",
   url: "https://arhamkhnz.com",
   language: "en",
   locale: "en_IN",
   themeColor: "#fafafa",
 };
 
-export const siteMetadata: Metadata = {
+export const socialImageSize = { width: 1200, height: 630 };
+
+export const siteMetadata = {
   metadataBase: new URL(site.url),
   title: site.title,
   description: site.description,
@@ -32,12 +35,12 @@ export const siteMetadata: Metadata = {
     title: site.title,
     description: site.description,
     creator: `@${new URL(socialLinks.x).pathname.split("/").filter(Boolean)[0]}`,
-    images: [{ url: "/opengraph-image", alt: site.title }],
+    images: [{ url: "/opengraph-image", alt: site.socialImageAlt }],
   },
   robots: {
     "max-image-preview": "large",
   },
-};
+} satisfies Metadata;
 
 export const siteViewport: Viewport = {
   themeColor: site.themeColor,
@@ -67,6 +70,7 @@ export const siteStructuredData = {
       "@id": `${site.url}/#website`,
       url: site.url,
       name: site.name,
+      alternateName: "arhamkhnz",
       description: site.description,
       inLanguage: site.language,
       author: { "@id": `${site.url}/#person` },
