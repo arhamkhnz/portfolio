@@ -41,6 +41,19 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "compass-nav",
+      "type": "registry:ui",
+      "title": "Compass Nav",
+      "description": "A circular menu with a pointer that turns to the selected item.",
+      "dependencies": ["lucide-react", "motion"],
+      "files": [
+        {
+          "path": "src/components/ui/compass-nav.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

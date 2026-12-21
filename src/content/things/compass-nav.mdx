@@ -1,0 +1,41 @@
+---
+title: Compass Nav
+description: Pick an icon to reveal its label and watch the pointer turn towards it.
+---
+
+<ComponentPreview />
+
+<Installation />
+
+<Usage>
+
+Pass the menu items to `items`. Set `defaultActiveId` to choose which label shows first.
+Use `onActiveChange` to get the selected item’s ID.
+
+</Usage>
+
+<Section>
+
+## Props
+
+Each item needs a unique numeric `id`, a Lucide `icon`, a `label` and an `angle` in degrees.
+Angles start at the top and increase clockwise.
+
+| Prop             | Type                 | Default  |
+| ---------------- | -------------------- | -------- |
+| items            | CompassNavItem[]     | Required |
+| size             | number               | 180      |
+| menuButtonConfig | MenuButtonConfig     | —        |
+| defaultActiveId  | number               | None     |
+| onActiveChange   | (id: number) => void | —        |
+
+In `menuButtonConfig`, the defaults are 20px for `iconSize`, 40px for `buttonSize` and 8px for `buttonPadding`.
+
+</Section>
+
+<Credits>
+
+Inspired by [Azzam’s design](https://x.com/azzamfyi/status/1972164743143293209).
+Also available on [Animate UI](https://v1.animate-ui.com/docs/components/community/radial-nav).
+
+</Credits>
