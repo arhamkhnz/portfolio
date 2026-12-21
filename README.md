@@ -1,8 +1,6 @@
 <img src="https://arhamkhnz.com/images/smile-icon.svg" alt="" width="56" height="56" />
 
-# [arhamkhnz.com](https://arhamkhnz.com)
-
-Hey, I’m Arham. This is the source for my personal site, where I share what I’m building and a few things I made just for fun.
+**Hey, I’m Arham.** This is the source for [arhamkhnz.com](https://arhamkhnz.com), where I share what I’m building and a few things I made just for fun.
 
 I also run a small [shadcn registry](./registry.json) here. If you like an interaction, you can try it on the site and take the React component with you.
 
