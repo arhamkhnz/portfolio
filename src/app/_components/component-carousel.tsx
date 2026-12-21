@@ -227,7 +227,7 @@ export default function ComponentCarousel({ items }: { items: CarouselItem[] }) 
                 onNavigate={() => {
                   previewReturn = { top: window.scrollY, left: trackRef.current?.scrollLeft ?? 0 };
                 }}
-                className="-my-1 flex min-h-7 items-center gap-0.5 rounded-sm text-sm text-neutral-500 hover:text-neutral-800 focus-visible:text-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 motion-safe:transition-colors lg:self-start"
+                className="-my-1 flex min-h-7 items-center gap-0.5 rounded-sm text-sm text-neutral-500 hover:text-neutral-800 focus-visible:text-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 motion-safe:transition-colors"
               >
                 <h3 id={`preview-title-${index}`} className="font-normal">
                   {item.title}
