@@ -17,7 +17,7 @@ const managers = [
 ];
 
 const tabClass =
-  "cursor-pointer rounded px-2 py-1 text-neutral-500 hover:text-neutral-800 data-active:bg-white data-active:text-neutral-800 data-active:shadow-xs";
+  "cursor-pointer rounded px-2 py-1 text-neutral-600 hover:text-neutral-800 data-active:bg-white data-active:text-neutral-800 data-active:shadow-xs";
 
 type InstallationProps = {
   name: string;

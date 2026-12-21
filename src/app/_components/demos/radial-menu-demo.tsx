@@ -21,7 +21,7 @@ export const RadialMenuDemo = () => (
       // run your action here
     }}
   >
-    <div className="flex size-[min(20rem,100cqmin)] items-center justify-center rounded-lg border-2 border-dashed border-neutral-200 text-center text-sm text-neutral-500 in-data-popup-open:text-transparent">
+    <div className="flex size-[min(20rem,100cqmin)] items-center justify-center rounded-lg border-2 border-dashed border-neutral-200 text-center text-sm text-neutral-600 in-data-popup-open:text-transparent">
       <span className="pointer-coarse:hidden">Right-click to open</span>
       <span className="hidden pointer-coarse:block">Long-press to open</span>
     </div>
