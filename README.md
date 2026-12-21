@@ -1,46 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<img src="https://arhamkhnz.com/images/smile-icon.svg" alt="" width="56" height="56" />
 
-## Getting Started
+# [arhamkhnz.com](https://arhamkhnz.com)
 
-First, run the development server:
+Hey, I’m Arham. This is the source for my personal site, where I share what I’m building and a few things I made just for fun.
+
+I also run a small [shadcn registry](./registry.json) here. If you like an interaction, you can try it on the site and take the React component with you.
+
+## Install a component
+
+Already using [shadcn/ui](https://ui.shadcn.com/docs/installation)? Run this in your project to add [Radial Menu](https://arhamkhnz.com/things/radial-menu).
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npx shadcn@latest add https://arhamkhnz.com/r/radial-menu.json
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The direct URL works without registering a namespace.
 
-You can start editing the page by modifying `src/app/page.tsx`. The page auto-updates as you edit the file.
+[Browse all components](https://arhamkhnz.com/#component-carousel-heading) and pick one to see its install command, usage example and props. If you’d rather copy the source, open the **Manual** tab.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Run the site locally
 
-## Code Quality
+Use Node.js 22.12 or newer and npm.
 
-- `npm run lint` — lint with Oxlint.
-- `npm run lint:fix` — apply automatic lint fixes.
-- `npm run format` — format with Oxfmt.
-- `npm run format:check` — check formatting without writing changes.
-- `npm run fix` — apply lint fixes and format.
+```bash
+git clone https://github.com/arhamkhnz/portfolio.git
+cd portfolio
+npm ci
+npm run dev
+```
 
-Configuration lives in `oxlint.config.ts` and `oxfmt.config.ts`.
+Open [localhost:3000](http://localhost:3000). No API keys are needed.
 
-## Learn More
+Both `npm run dev` and `npm run build` generate the registry in `public/r/`. If you edit a component while the dev server is running, use `npm run registry:build` to refresh the registry and the source shown in the Manual tab.
 
-To learn more about Next.js, take a look at the following resources:
+For production, `npm run build` exports the site to `out/`. The included [Cloudflare configuration](./wrangler.jsonc) serves that folder.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Contributing
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Found a bug or have a suggestion? Feel free to [open an issue](https://github.com/arhamkhnz/portfolio/issues).
 
-## Deploy on Vercel
+## License
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Licensed under the [MIT license](./LICENSE).
