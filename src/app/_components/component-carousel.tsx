@@ -11,7 +11,7 @@ import SectionHeader from "./section-header";
 
 type CarouselItem = { slug: string; title: string; preview: ReactNode };
 
-let previewReturn: { top: number; left: number } | { slug: string } | undefined;
+let previewReturn: { slug: string; top?: number } | undefined;
 
 export function BackToPreviews({ slug }: { slug: string }) {
   return (
@@ -62,33 +62,37 @@ export default function ComponentCarousel({ items }: { items: CarouselItem[] }) 
     const slides = Array.from(strip.children) as HTMLElement[];
     const saved = returnPosition.current;
     previewReturn = undefined;
-    let initialLeft = saved && "left" in saved ? saved.left : undefined;
-    if (saved && "slug" in saved) {
+    if (saved) {
       settledIndex.current = Math.max(
         0,
         items.findIndex((item) => item.slug === saved.slug),
       );
     }
     let timer: ReturnType<typeof setTimeout>;
+    let trackWidth = -1;
+    let stripWidth = -1;
 
     const measure = () => {
+      if (trackWidth === track.clientWidth && stripWidth === strip.offsetWidth) return;
+      trackWidth = track.clientWidth;
+      stripWidth = strip.offsetWidth;
+
       const inset = parseFloat(getComputedStyle(track).paddingLeft);
       // Ignore the trailing gutter when all previews already fit at their starting positions.
-      const fits = inset + strip.offsetWidth <= track.clientWidth;
+      const fits = inset + stripWidth <= trackWidth;
       track.style.paddingRight = fits ? "0px" : "";
       track.style.scrollPaddingInline = `${inset}px`;
 
-      const max = track.scrollWidth - track.clientWidth;
+      const max = track.scrollWidth - trackWidth;
       positions.current = slides.map((slide) => Math.max(0, Math.min(slide.offsetLeft, max)));
-      if (initialLeft !== undefined) settledIndex.current = nearestSlide(positions.current, initialLeft);
       if (fits) {
         settledIndex.current = 0;
         setAnnouncement("");
       }
       setCanScroll(!fits);
       setActiveIndex(settledIndex.current);
-      track.scrollTo({ left: initialLeft ?? positions.current[settledIndex.current], behavior: "instant" });
-      initialLeft = undefined;
+      const left = positions.current[settledIndex.current];
+      if (track.scrollLeft !== left) track.scrollTo({ left, behavior: "instant" });
     };
 
     const settle = () => {
@@ -101,9 +105,9 @@ export default function ComponentCarousel({ items }: { items: CarouselItem[] }) 
       timer = setTimeout(settle, 150);
     };
 
+    measure();
     if (saved) {
-      measure();
-      if ("top" in saved) {
+      if (saved.top !== undefined) {
         window.scrollTo({ top: saved.top, behavior: "instant" });
       } else {
         track.closest("section")?.scrollIntoView({ behavior: "instant", block: "center" });
@@ -201,8 +205,9 @@ export default function ComponentCarousel({ items }: { items: CarouselItem[] }) 
         onPointerLeave={endDrag}
         onDragStart={(event) => event.preventDefault()}
         className={cn(
-          "@container mx-[calc((100%-100cqw)/2)] snap-x snap-mandatory overflow-x-auto overscroll-x-contain px-[calc((100cqw-100%)/2)] scrollbar-none motion-safe:scroll-smooth focus-visible:outline-2 focus-visible:outline-offset-4",
-          canScroll && "cursor-grab select-none data-dragging:cursor-grabbing data-dragging:snap-none",
+          "@container mx-[calc((100%-100cqw)/2)] overflow-x-auto overscroll-x-contain px-[calc((100cqw-100%)/2)] scrollbar-none focus-visible:outline-2 focus-visible:outline-offset-4",
+          canScroll &&
+            "cursor-grab snap-x snap-mandatory select-none motion-safe:scroll-smooth data-dragging:cursor-grabbing data-dragging:snap-none",
         )}
       >
         <div className="relative flex w-max gap-4 pb-2 lg:z-30 lg:bg-background/90 lg:backdrop-blur-xs">
@@ -225,7 +230,8 @@ export default function ComponentCarousel({ items }: { items: CarouselItem[] }) 
               <Link
                 href={`/things/${item.slug}`}
                 onNavigate={() => {
-                  previewReturn = { top: window.scrollY, left: trackRef.current?.scrollLeft ?? 0 };
+                  const nearest = nearestSlide(positions.current, trackRef.current?.scrollLeft ?? 0);
+                  previewReturn = { slug: items[nearest].slug, top: window.scrollY };
                 }}
                 className="-my-1 flex min-h-7 items-center gap-0.5 rounded-sm text-sm text-neutral-500 hover:text-neutral-800 focus-visible:text-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 motion-safe:transition-colors"
               >
