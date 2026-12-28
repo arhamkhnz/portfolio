@@ -1,0 +1,42 @@
+---
+title: Pin List
+description: Pin an item to move it to the top of the list.
+---
+
+<ComponentPreview />
+
+<Installation />
+
+<Usage>
+
+Click a row or press Enter or Space while it has focus. Pinning moves a place to the end of the pinned group. Unpinning puts it first under “All Places”.
+
+</Usage>
+
+<Section>
+
+## Props
+
+Each item needs a unique numeric `id`, a `name`, an `info` string, an `icon` component and a `pinned` boolean. The list uses `items` as its initial state.
+
+| Prop                     | Type                                    | Default   |
+| ------------------------ | --------------------------------------- | --------- |
+| items                    | PinListItem[]                           | Required  |
+| unpinnedLabel            | string                                  | All Items |
+| onPinnedChange           | `(id: number, pinned: boolean) => void` | —         |
+| transition               | Transition                              | Spring    |
+| className                | string                                  | —         |
+| labelClassName           | string                                  | —         |
+| pinnedSectionClassName   | string                                  | —         |
+| unpinnedSectionClassName | string                                  | —         |
+
+`onPinnedChange` receives the item ID and its new pinned state. The pinned group has no visible heading.
+
+</Section>
+
+<Credits>
+
+Inspired by [Nitish Khagwal’s design](https://x.com/nitishkmrk/status/1933050634594660800).
+Also available on [Animate UI](https://v1.animate-ui.com/docs/components/community/pin-list).
+
+</Credits>

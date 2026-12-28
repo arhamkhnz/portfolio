@@ -22,10 +22,11 @@ const tabClass =
 type InstallationProps = {
   name: string;
   dependencies: string[];
+  registryDependencies: string[];
   file: { path: string; content: string };
 };
 
-export function Installation({ name, dependencies, file }: InstallationProps) {
+export function Installation({ name, dependencies, registryDependencies, file }: InstallationProps) {
   const [manager, setManager] = useState(managers[0]);
 
   const command = `${manager.cli} shadcn@latest add ${site.url}/r/${name}.json`;
@@ -78,6 +79,12 @@ export function Installation({ name, dependencies, file }: InstallationProps) {
       <Tabs.Panel value="manual" className="flex min-w-0 flex-col gap-3 text-sm">
         <p className="text-pretty text-neutral-600">Install the dependencies in a React project with Tailwind CSS.</p>
         {commandBlock(install)}
+        {registryDependencies.length > 0 && (
+          <>
+            <p className="text-neutral-600">Add any missing registry dependencies with shadcn.</p>
+            {commandBlock(`${manager.cli} shadcn@latest add ${registryDependencies.join(" ")}`)}
+          </>
+        )}
         <p className="text-neutral-600">Copy the component into your project.</p>
         <div className="relative rounded-lg border border-neutral-200 bg-neutral-100">
           <details className="group">

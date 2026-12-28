@@ -54,6 +54,51 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "pin-list",
+      "type": "registry:ui",
+      "title": "Pin List",
+      "description": "Pin an item to move it to the top of the list.",
+      "dependencies": ["cn", "lucide-react", "motion"],
+      "files": [
+        {
+          "path": "src/components/ui/pin-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "glide",
+      "type": "registry:ui",
+      "title": "Glide",
+      "description": "Click an app to allow or silence its notifications in Focus Mode.",
+      "dependencies": ["@base-ui/react", "cn", "motion"],
+      "files": [
+        {
+          "path": "src/components/ui/glide.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "spring",
+      "type": "registry:ui",
+      "title": "Spring",
+      "description": "Drag the image and let go to watch it spring back into place.",
+      "dependencies": ["motion"],
+      "registryDependencies": [
+        "utils",
+        "@animate-ui/v1/primitives-animate-slot",
+        "@animate-ui/v1/lib-get-strict-context",
+        "@animate-ui/v1/hooks-use-motion-value-state"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/spring.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

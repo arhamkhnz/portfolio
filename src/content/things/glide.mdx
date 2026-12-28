@@ -1,0 +1,42 @@
+---
+title: Glide
+description: Click an app to allow or silence its notifications in Focus Mode.
+---
+
+<ComponentPreview />
+
+<Installation />
+
+<Usage>
+
+Allowed apps appear in color. Silenced apps appear in grayscale.
+Hover over an icon or focus it with Tab to see the app name. Click it or press Enter or Space to move it to the other group.
+
+</Usage>
+
+<Section>
+
+## Props
+
+Each item needs a unique numeric `id`, a `name`, an icon URL in `src` and an `allowed` boolean.
+If the icon fails to load, Glide shows `fallback` or the first letter of the name.
+
+| Prop           | Type                                    | Default  |
+| -------------- | --------------------------------------- | -------- |
+| items          | GlideItem[]                             | Required |
+| onStatusChange | `(id: number, allowed: boolean) => void` | —        |
+| transition     | Transition                              | Spring   |
+| className      | string                                  | —        |
+
+`items` sets the initial groups. When an app moves, `onStatusChange` receives its ID and new `allowed` value.
+`transition` controls icon movement and defaults to a spring with stiffness 200 and damping 25.
+
+</Section>
+
+<Credits>
+
+Inspired by [Farrel’s design](https://x.com/farrelput/status/1915792408580628817).
+See the original [User Presence Avatar on Animate UI](https://v1.animate-ui.com/docs/components/community/user-presence-avatar).
+App icons from [theSVG](https://thesvg.org/).
+
+</Credits>

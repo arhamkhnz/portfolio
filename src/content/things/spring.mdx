@@ -1,0 +1,43 @@
+---
+title: Spring
+description: Drag the image and let go to watch it spring back into place.
+---
+
+<ComponentPreview />
+
+<Installation />
+
+<Usage>
+
+Place `Spring` and `SpringElement` inside the same `SpringProvider`.
+For images, set `draggable={false}` to prevent the browser from dragging a second copy.
+
+</Usage>
+
+<Section>
+
+## Props
+
+Use `SpringProvider` to control the motion and shape of the coil.
+
+| Prop        | Type             | Default    |
+| ----------- | ---------------- | ---------- |
+| children    | ReactNode        | Required   |
+| dragElastic | number           | 0.2        |
+| transition  | SpringOptions    | See below  |
+| pathConfig  | SpringPathConfig | `{}`       |
+
+The default transition uses a stiffness of 200 and damping of 16. Set `pathConfig.coilCount` to change the number of loops.
+
+`Spring` accepts SVG props. `SpringElement` takes a single child and accepts Motion div props.
+Use `asChild` to make the child itself draggable.
+
+</Section>
+
+<Credits>
+
+Inspired by [Anh’s design](https://x.com/pwign/status/1927760004183970067).
+Updated by [Skyleen](https://github.com/imskyleen).
+Also available on [Animate UI](https://v1.animate-ui.com/docs/primitives/animate/spring).
+
+</Credits>
