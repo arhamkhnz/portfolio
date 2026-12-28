@@ -9,10 +9,8 @@ I also run a small [shadcn registry](./registry.json) here. If you like an inter
 Already using [shadcn/ui](https://ui.shadcn.com/docs/installation)? Run this in your project to add [Radial Menu](https://arhamkhnz.com/things/radial-menu).
 
 ```bash
-npx shadcn@latest add https://arhamkhnz.com/r/radial-menu.json
+npx shadcn@latest add @arhamkhnz/radial-menu
 ```
-
-The direct URL works without registering a namespace.
 
 [Browse all components](https://arhamkhnz.com/#things) and pick one to see its install command, usage example and props. If you’d rather copy the source, open the **Manual** tab.
 

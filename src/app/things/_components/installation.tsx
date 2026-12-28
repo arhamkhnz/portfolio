@@ -5,8 +5,6 @@ import { useState } from "react";
 import { Tabs } from "@base-ui/react/tabs";
 import { ChevronRight } from "@keyline-icons/react/icons/chevron-right";
 
-import { site } from "@/config/metadata";
-
 import { CopyButton } from "./copy-button";
 
 const managers = [
@@ -28,7 +26,7 @@ type InstallationProps = {
 export function Installation({ name, dependencies, file }: InstallationProps) {
   const [manager, setManager] = useState(managers[0]);
 
-  const command = `${manager.cli} shadcn@latest add ${site.url}/r/${name}.json`;
+  const command = `${manager.cli} shadcn@latest add @arhamkhnz/${name}`;
   const install = `${manager.install} ${dependencies.join(" ")}`;
 
   function commandBlock(text: string) {
