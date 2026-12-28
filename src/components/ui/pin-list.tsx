@@ -4,7 +4,14 @@ import { type ElementType, useId, useState } from "react";
 
 import { cn } from "cn";
 import { Pin } from "lucide-react";
-import { AnimatePresence, type HTMLMotionProps, LayoutGroup, motion, MotionConfig, useReducedMotion } from "motion/react";
+import {
+  AnimatePresence,
+  type HTMLMotionProps,
+  LayoutGroup,
+  motion,
+  MotionConfig,
+  useReducedMotion,
+} from "motion/react";
 
 type PinListItem = {
   id: number;

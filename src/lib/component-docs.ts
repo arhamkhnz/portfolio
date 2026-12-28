@@ -34,14 +34,14 @@ export async function getComponentFiles({ slug }: ComponentDemo) {
     readFile(join(process.cwd(), "src/content/things/examples", `${slug}.tsx`), "utf8"),
   ]);
 
-  const { name, dependencies = [], registryDependencies = [], files }: RegistryItem = JSON.parse(registryJson);
+  const { name, dependencies = [], files }: RegistryItem = JSON.parse(registryJson);
   const file = files?.[0];
   if (!file?.content) {
     throw new Error(`Missing component source in public/r/${slug}.json`);
   }
 
   return {
-    installation: { name, dependencies, registryDependencies, file: { path: file.path, content: file.content } },
+    installation: { name, dependencies, file: { path: file.path, content: file.content } },
     example: example.trimEnd(),
   };
 }

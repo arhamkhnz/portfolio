@@ -5,11 +5,11 @@ import { BookOpen, Clapperboard, Coffee, Pizza, Trees } from "lucide-react";
 import { PinList } from "@/components/ui/pin-list";
 
 const PLACES = [
-  { id: 1, name: "Morning Brew", info: "Coffee shop · 0.4 km", icon: Coffee, pinned: true },
-  { id: 2, name: "Paper Trail", info: "Bookstore · 1.2 km", icon: BookOpen, pinned: true },
-  { id: 3, name: "Central Park", info: "Garden · 2.4 km", icon: Trees, pinned: false },
-  { id: 4, name: "Slice House", info: "Pizzeria · 3.1 km", icon: Pizza, pinned: false },
-  { id: 5, name: "The Grand", info: "Cinema · 4.5 km", icon: Clapperboard, pinned: false },
+  { id: 1, name: "Coffee Shop", info: "400 m away", icon: Coffee, pinned: true },
+  { id: 2, name: "Bookstore", info: "1.2 km away", icon: BookOpen, pinned: true },
+  { id: 3, name: "City Park", info: "2.4 km away", icon: Trees, pinned: false },
+  { id: 4, name: "Pizza Place", info: "3.1 km away", icon: Pizza, pinned: false },
+  { id: 5, name: "Cinema", info: "4.5 km away", icon: Clapperboard, pinned: false },
 ];
 
 export function Example() {

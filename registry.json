@@ -85,14 +85,8 @@
       "name": "spring",
       "type": "registry:ui",
       "title": "Spring",
-      "description": "Drag the image and let go to watch it spring back into place.",
+      "description": "Drag the smiley and let go to watch it spring back into place.",
       "dependencies": ["motion"],
-      "registryDependencies": [
-        "utils",
-        "@animate-ui/v1/primitives-animate-slot",
-        "@animate-ui/v1/lib-get-strict-context",
-        "@animate-ui/v1/hooks-use-motion-value-state"
-      ],
       "files": [
         {
           "path": "src/components/ui/spring.tsx",

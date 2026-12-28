@@ -139,12 +139,8 @@ function GlideTooltip({ name }: { name: string | undefined }) {
         collisionPadding={8}
         className="z-50 h-(--positioner-height) w-(--positioner-width) data-anchor-hidden:invisible transition-[top,left,right,bottom,transform] duration-200 ease-out data-instant:transition-none motion-reduce:transition-none"
       >
-        <Tooltip.Popup
-          className="relative h-(--popup-height,auto) w-(--popup-width,auto) origin-(--transform-origin) rounded-md bg-neutral-900 text-xs text-neutral-50 transition-[width,height,opacity,scale] duration-200 ease-out data-instant:transition-none motion-reduce:transition-none data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0"
-        >
-          <Tooltip.Arrow
-            className="size-2.5 rotate-45 rounded-xs bg-neutral-900 duration-200 ease-out motion-safe:transition-[left,top] motion-reduce:transition-none data-[side=top]:-bottom-1 data-[side=bottom]:-top-1 data-[side=left]:-right-1 data-[side=right]:-left-1"
-          />
+        <Tooltip.Popup className="relative h-(--popup-height,auto) w-(--popup-width,auto) origin-(--transform-origin) rounded-md bg-neutral-900 text-xs text-neutral-50 transition-[width,height,opacity,scale] duration-200 ease-out data-instant:transition-none motion-reduce:transition-none data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0">
+          <Tooltip.Arrow className="size-2.5 rotate-45 rounded-xs bg-neutral-900 duration-200 ease-out motion-safe:transition-[left,top] motion-reduce:transition-none data-[side=top]:-bottom-1 data-[side=bottom]:-top-1 data-[side=left]:-right-1 data-[side=right]:-left-1" />
           <Tooltip.Viewport className="relative size-full overflow-clip px-3 py-1.5 whitespace-nowrap motion-safe:*:transition-opacity *:data-ending-style:opacity-0 *:data-starting-style:opacity-0">
             {name}
           </Tooltip.Viewport>

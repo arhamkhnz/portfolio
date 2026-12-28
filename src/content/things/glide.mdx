@@ -21,12 +21,12 @@ Hover over an icon or focus it with Tab to see the app name. Click it or press E
 Each item needs a unique numeric `id`, a `name`, an icon URL in `src` and an `allowed` boolean.
 If the icon fails to load, Glide shows `fallback` or the first letter of the name.
 
-| Prop           | Type                                    | Default  |
-| -------------- | --------------------------------------- | -------- |
-| items          | GlideItem[]                             | Required |
+| Prop           | Type                                     | Default  |
+| -------------- | ---------------------------------------- | -------- |
+| items          | GlideItem[]                              | Required |
 | onStatusChange | `(id: number, allowed: boolean) => void` | —        |
-| transition     | Transition                              | Spring   |
-| className      | string                                  | —        |
+| transition     | Transition                               | Spring   |
+| className      | string                                   | —        |
 
 `items` sets the initial groups. When an app moves, `onStatusChange` receives its ID and new `allowed` value.
 `transition` controls icon movement and defaults to a spring with stiffness 200 and damping 25.

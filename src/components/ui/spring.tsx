@@ -1,18 +1,18 @@
-'use client';
+"use client";
 
-import * as React from 'react';
+import * as React from "react";
+
 import {
-  motion,
-  useMotionValue,
-  useSpring as useMotionSpring,
-  type SpringOptions,
   type HTMLMotionProps,
+  motion,
+  MotionConfig,
   type MotionValue,
-} from 'motion/react';
-
-import { useMotionValueState } from '@/hooks/use-motion-value-state';
-import { getStrictContext } from '@/lib/get-strict-context';
-import { Slot, type WithAsChild } from '@/components/animate-ui/primitives/animate/slot';
+  type SpringOptions,
+  useMotionValue,
+  useReducedMotion,
+  useSpring as useMotionSpring,
+  useTransform,
+} from "motion/react";
 
 type SpringPathConfig = {
   coilCount?: number;
@@ -23,13 +23,7 @@ type SpringPathConfig = {
   bezierOffset?: number;
 };
 
-function generateSpringPath(
-  x1: number,
-  y1: number,
-  x2: number,
-  y2: number,
-  pathConfig: SpringPathConfig = {},
-) {
+function generateSpringPath(dx: number, dy: number, pathConfig: SpringPathConfig) {
   const {
     coilCount = 8,
     amplitudeMin = 8,
@@ -39,36 +33,31 @@ function generateSpringPath(
     bezierOffset = 8,
   } = pathConfig;
 
-  const dx = x2 - x1;
-  const dy = y2 - y1;
-  const dist = Math.sqrt(dx * dx + dy * dy);
-  if (dist < 2) return `M${x1},${y1}`;
+  const dist = Math.hypot(dx, dy);
+  let path = "M0,0";
+  if (dist < 2) return path;
   const d = dist / coilCount;
   const h = Math.max(0.8, 1 - (dist - 40) / 200);
-  const amplitude = Math.max(
-    amplitudeMin,
-    Math.min(amplitudeMax, amplitudeMax * h),
-  );
+  const amplitude = Math.max(amplitudeMin, Math.min(amplitudeMax, amplitudeMax * h));
   const curveRatio =
     dist <= 40
       ? curveRatioMax
       : dist <= 120
         ? curveRatioMax - ((dist - 40) / 80) * (curveRatioMax - curveRatioMin)
         : curveRatioMin;
-  const ux = dx / dist,
-    uy = dy / dist;
-  const perpX = -uy,
-    perpY = ux;
+  const ux = dx / dist;
+  const uy = dy / dist;
+  const perpX = -uy;
+  const perpY = ux;
 
-  const path: string[] = [];
   for (let i = 0; i < coilCount; i++) {
-    const sx = x1 + ux * (i * d);
-    const sy = y1 + uy * (i * d);
-    const ex = x1 + ux * ((i + 1) * d);
-    const ey = y1 + uy * ((i + 1) * d);
+    const sx = ux * (i * d);
+    const sy = uy * (i * d);
+    const ex = ux * ((i + 1) * d);
+    const ey = uy * ((i + 1) * d);
 
-    const mx = x1 + ux * ((i + 0.5) * d) + perpX * amplitude;
-    const my = y1 + uy * ((i + 0.5) * d) + perpY * amplitude;
+    const mx = ux * ((i + 0.5) * d) + perpX * amplitude;
+    const my = uy * ((i + 0.5) * d) + perpY * amplitude;
 
     const c1x = sx + d * curveRatio * ux;
     const c1y = sy + d * curveRatio * uy;
@@ -79,16 +68,13 @@ function generateSpringPath(
     const c4x = ex - d * curveRatio * ux;
     const c4y = ey - d * curveRatio * uy;
 
-    if (i === 0) path.push(`M${sx},${sy}`);
-    else path.push(`L${sx},${sy}`);
-    path.push(`C${c1x},${c1y} ${c2x},${c2y} ${mx},${my}`);
-    path.push(`C${c3x},${c3y} ${c4x},${c4y} ${ex},${ey}`);
+    path += ` C${c1x},${c1y} ${c2x},${c2y} ${mx},${my}`;
+    path += ` C${c3x},${c3y} ${c4x},${c4y} ${ex},${ey}`;
   }
-  return path.join(' ');
+  return path;
 }
 
 type SpringContextType = {
-  dragElastic?: number;
   childRef: React.RefObject<HTMLDivElement | null>;
   springX: MotionValue<number>;
   springY: MotionValue<number>;
@@ -96,24 +82,27 @@ type SpringContextType = {
   y: MotionValue<number>;
   isDragging: boolean;
   setIsDragging: (isDragging: boolean) => void;
-  path: string;
+  path: MotionValue<string>;
 };
 
-const [LocalSpringProvider, useSpring] =
-  getStrictContext<SpringContextType>('SpringContext');
+const SpringContext = React.createContext<SpringContextType | null>(null);
+
+function useSpring() {
+  const context = React.useContext(SpringContext);
+  if (!context) throw new Error("useSpring must be used within a SpringProvider");
+  return context;
+}
 
 type SpringProviderProps = {
   children: React.ReactNode;
-  dragElastic?: number;
   pathConfig?: SpringPathConfig;
   transition?: SpringOptions;
 };
 
 function SpringProvider({
-  dragElastic = 0.2,
+  children,
   transition = { stiffness: 200, damping: 16 },
   pathConfig = {},
-  ...props
 }: SpringProviderProps) {
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -121,54 +110,22 @@ function SpringProvider({
   const springX = useMotionSpring(x, transition);
   const springY = useMotionSpring(y, transition);
 
-  const sx = useMotionValueState(springX);
-  const sy = useMotionValueState(springY);
-
   const childRef = React.useRef<HTMLDivElement>(null);
-
-  const [center, setCenter] = React.useState({ x: 0, y: 0 });
   const [isDragging, setIsDragging] = React.useState(false);
 
-  React.useLayoutEffect(() => {
-    function update() {
-      if (childRef.current) {
-        const rect = childRef.current.getBoundingClientRect();
-        setCenter({
-          x: rect.left + rect.width / 2,
-          y: rect.top + rect.height / 2,
-        });
-      }
-    }
-
-    update();
-
-    window.addEventListener('resize', update);
-    window.addEventListener('scroll', update, true);
-
-    return () => {
-      window.removeEventListener('resize', update);
-      window.removeEventListener('scroll', update, true);
-    };
-  }, []);
-
   React.useEffect(() => {
-    if (isDragging) {
-      document.body.style.cursor = 'grabbing';
-    } else {
-      document.body.style.cursor = 'default';
-    }
+    if (!isDragging) return;
+    const previous = document.body.style.cursor;
+    document.body.style.cursor = "grabbing";
+    return () => {
+      document.body.style.cursor = previous;
+    };
   }, [isDragging]);
 
-  const path = generateSpringPath(
-    center.x,
-    center.y,
-    center.x + sx,
-    center.y + sy,
-    pathConfig,
-  );
+  const path = useTransform(() => generateSpringPath(springX.get(), springY.get(), pathConfig));
 
   return (
-    <LocalSpringProvider
+    <SpringContext.Provider
       value={{
         springX,
         springY,
@@ -176,12 +133,14 @@ function SpringProvider({
         y,
         isDragging,
         setIsDragging,
-        dragElastic,
         childRef,
         path,
       }}
-      {...props}
-    />
+    >
+      <MotionConfig reducedMotion="user">
+        <div className="relative isolate w-fit">{children}</div>
+      </MotionConfig>
+    </SpringContext.Provider>
   );
 }
 
@@ -192,17 +151,21 @@ function Spring({ style, ...props }: SpringProps) {
 
   return (
     <svg
-      width="100vw"
-      height="100vh"
+      aria-hidden="true"
+      width="1"
+      height="1"
       style={{
-        position: 'fixed',
-        inset: 0,
-        pointerEvents: 'none',
+        position: "absolute",
+        left: "50%",
+        top: "50%",
+        zIndex: -1,
+        overflow: "visible",
+        pointerEvents: "none",
         ...style,
       }}
       {...props}
     >
-      <path
+      <motion.path
         d={path}
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -214,58 +177,39 @@ function Spring({ style, ...props }: SpringProps) {
   );
 }
 
-type SpringElementProps = WithAsChild<
-  Omit<HTMLMotionProps<'div'>, 'children'> & {
-    children: React.ReactElement;
-  }
->;
+type SpringElementProps = Omit<HTMLMotionProps<"div">, "children"> & {
+  children: React.ReactElement;
+};
 
-function SpringElement({
-  ref,
-  asChild = false,
-  style,
-  ...props
-}: SpringElementProps) {
-  const {
-    childRef,
-    dragElastic,
-    isDragging,
-    setIsDragging,
-    springX,
-    springY,
-    x,
-    y,
-  } = useSpring();
+function SpringElement({ ref, style, onDragStart, onDragEnd, ...props }: SpringElementProps) {
+  const { childRef, isDragging, setIsDragging, springX, springY, x, y } = useSpring();
+  const reduceMotion = useReducedMotion();
 
   React.useImperativeHandle(ref, () => childRef.current as HTMLDivElement);
 
-  const Component = asChild ? Slot : motion.div;
-
   return (
-    <Component
+    <motion.div
       ref={childRef}
-      style={{
-        cursor: isDragging ? 'grabbing' : 'grab',
-        x: springX,
-        y: springY,
-        ...style,
-      }}
+      style={{ cursor: isDragging ? "grabbing" : "grab", x: springX, y: springY, ...style }}
       drag
-      dragElastic={dragElastic}
       dragMomentum={false}
-      onDragStart={() => {
-        setIsDragging(true);
-      }}
-      onDrag={(_, info) => {
-        x.set(info.offset.x);
-        y.set(info.offset.y);
-      }}
-      onDragEnd={() => {
-        x.set(0);
-        y.set(0);
-        setIsDragging(false);
-      }}
       {...props}
+      _dragX={x}
+      _dragY={y}
+      onDragStart={(event, info) => {
+        setIsDragging(true);
+        onDragStart?.(event, info);
+      }}
+      onDragEnd={(event, info) => {
+        x.jump(0);
+        y.jump(0);
+        if (reduceMotion) {
+          springX.jump(0);
+          springY.jump(0);
+        }
+        setIsDragging(false);
+        onDragEnd?.(event, info);
+      }}
     />
   );
 }
